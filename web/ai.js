@@ -160,7 +160,7 @@ async function aiAsk(text, follow = false) {
         ? 'AI’ga ruxsat berilmadi'
         : e?.code === 'rate_limited'
           ? 'AI band, birozdan so‘ng urinib ko‘ring'
-          : 'AI javob bermadi'
+          : 'AI javob bermadi' + (e?.code ? ' (' + e.code + ': ' + String(e.message || '').slice(0, 120) + ')' : '')
     aiFallback(text, follow, why)
   } finally {
     clearTimeout(timer)

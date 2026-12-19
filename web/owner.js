@@ -243,7 +243,7 @@ async function ownerRun() {
           ? 'AI band, birozdan so‘ng urinib ko‘ring.'
           : e?.code === 'not_granted'
             ? 'AI’ga ruxsat berilmadi.'
-            : 'AI javob bermadi. Qayta urinib ko‘ring.'
+            : 'AI javob bermadi' + (e?.code ? ' (' + e.code + ': ' + String(e.message || '').slice(0, 120) + ')' : '') + '. Qayta urinib ko‘ring.'
   } finally {
     ownerBusy = false
     if (btn.isConnected) btn.disabled = false
