@@ -268,206 +268,315 @@
   <header>
     <strong>Resto <em>AI</em></strong>
     <nav class="roles">
-      <button onclick="panel(0)">Buyurtmalarim</button
-      ><button onclick="panel(1)">Tadbirkor <span id="badge"></span></button
-      ><button onclick="panel(2)">Oshxona</button><button onclick="panel(3)">Admin</button>
+      <button id="mMijoz" onclick="location.hash = 'mijoz'">Mijoz</button
+      ><button id="mTad" onclick="location.hash = 'tadbirkor'">
+        Tadbirkor kabineti <span id="badge"></span></button
+      ><button id="mOrders" onclick="panel(0)">Buyurtmalarim</button>
     </nav>
   </header>
-  <small style="margin-bottom: 10px">Toshkent / 9 restoran · Demo buyurtmalar · Zallar namunaviy</small>
-  <div class="hero" id="hero"></div>
-  <form
-    class="bar"
-    onsubmit="
-      event.preventDefault()
-      aiAsk(query.value)
-    "
-  >
-    <b><img id="portrait" alt="" src="host0.jpg" />AI ofitsiant</b
-    ><input id="query" aria-label="Istagingiz" value="4 kishiga 300 ming, osh" /><button class="go">
-      Tavsiya olish →
-    </button>
-  </form>
+  <main id="vMijoz">
+    <small style="margin-bottom: 10px">Toshkent / 9 restoran · Demo buyurtmalar · Zallar namunaviy</small>
+    <div class="hero" id="hero"></div>
+    <form
+      class="bar"
+      onsubmit="
+        event.preventDefault()
+        aiAsk(query.value)
+      "
+    >
+      <b><img id="portrait" alt="" src="host0.jpg" />AI ofitsiant</b
+      ><input id="query" aria-label="Istagingiz" value="4 kishiga 300 ming, osh" /><button class="go">
+        Tavsiya olish →
+      </button>
+    </form>
+    <style>
+      .pgrid {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 6px;
+      }
+      .promo {
+        flex: 0 0 min(270px, 78vw);
+        scroll-snap-align: start;
+        text-align: left;
+        background: #fff6e6;
+        border: 1px solid #f0dcb8;
+        border-radius: 20px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .promo b {
+        font: 20px/1.2 Georgia;
+      }
+      .pk {
+        font-size: 12px;
+        font-weight: 700;
+        color: #ae512b;
+      }
+      .pt {
+        font-weight: 400;
+        font-size: 14px;
+      }
+      .pnote {
+        width: 100%;
+      }
+    </style>
+    <h2>Aksiyalar va yangi taomlar</h2>
+    <div class="pgrid" id="promos"></div>
+    <style>
+      .owners {
+        margin: 26px 0 6px;
+        padding: 22px;
+        border-radius: 24px;
+        background: #124d3e;
+        color: #fff;
+      }
+      .owners h2 {
+        margin: 0 0 6px;
+        color: #fff;
+      }
+      .owners small {
+        color: #cfe3da;
+      }
+      .ogrid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .ogrid button {
+        text-align: left;
+        background: #ffffff14;
+        color: #fff;
+        border: 1px solid #ffffff30;
+        border-radius: 18px;
+        padding: 14px;
+      }
+      .ogrid button b {
+        display: block;
+        font-size: 16px;
+        margin-bottom: 4px;
+      }
+      .ogrid button span {
+        font-weight: 400;
+        font-size: 13px;
+        color: #d7e8e0;
+      }
+      .otabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 10px 0;
+      }
+      .otabs button {
+        padding: 9px 12px;
+        font-size: 13px;
+      }
+      dialog textarea {
+        width: 100%;
+        font: 16px/1.4 system-ui;
+        border: 1px solid #d6dacf;
+        border-radius: 14px;
+        padding: 12px;
+        background: #fffdf8;
+        color: inherit;
+        margin: 6px 0;
+      }
+      .ofacts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin: 10px 0;
+      }
+      .ofacts div {
+        background: #eeebde;
+        border-radius: 14px;
+        padding: 10px;
+        font-size: 12px;
+      }
+      .ofacts b {
+        display: block;
+        font-size: 15px;
+      }
+      .oans {
+        background: #fffdf8;
+        border: 1px solid #e3ddcf;
+        border-radius: 16px;
+        padding: 4px 14px;
+        margin: 10px 0;
+      }
+      .obars div {
+        display: grid;
+        grid-template-columns: 8.5em minmax(0, 1fr) 2em;
+        gap: 8px;
+        align-items: center;
+        font-size: 13px;
+        margin: 5px 0;
+      }
+      .obars i {
+        display: block;
+        height: 10px;
+        border-radius: 5px;
+        background: #ae512b;
+      }
+      .obars b {
+        text-align: right;
+      }
+      .oli {
+        padding-left: 14px;
+        position: relative;
+        margin: 6px 0;
+      }
+      .oli:before {
+        content: '';
+        position: absolute;
+        left: 2px;
+        top: 0.6em;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #ae512b;
+      }
+      @media (max-width: 730px) {
+        .ogrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
+    <h2>Toshkentdagi 9 ta maskan</h2>
+    <input
+      type="search"
+      class="filter"
+      placeholder="Restoran yoki taomni qidiring"
+      aria-label="Qidiruv"
+      oninput="filterCards(this.value)"
+    />
+    <p id="nores" hidden>Hech narsa topilmadi. Boshqa taomni yozing.</p>
+    <div class="grid" id="cards"></div>
+  </main>
   <style>
-    .pgrid {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding-bottom: 6px;
+    #vTad h1 {
+      font: normal clamp(34px, 5vw, 52px) Georgia;
+      margin: 10px 0 4px;
+      letter-spacing: -1px;
     }
-    .promo {
-      flex: 0 0 min(270px, 78vw);
-      scroll-snap-align: start;
-      text-align: left;
-      background: #fff6e6;
-      border: 1px solid #f0dcb8;
-      border-radius: 20px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .promo b {
-      font: 20px/1.2 Georgia;
-    }
-    .pk {
-      font-size: 12px;
-      font-weight: 700;
-      color: #ae512b;
-    }
-    .pt {
-      font-weight: 400;
-      font-size: 14px;
-    }
-    .pnote {
-      width: 100%;
-    }
-  </style>
-  <h2>Aksiyalar va yangi taomlar</h2>
-  <div class="pgrid" id="promos"></div>
-  <style>
-    .owners {
-      margin: 26px 0 6px;
-      padding: 22px;
-      border-radius: 24px;
-      background: #124d3e;
-      color: #fff;
-    }
-    .owners h2 {
-      margin: 0 0 6px;
-      color: #fff;
-    }
-    .owners small {
-      color: #cfe3da;
-    }
-    .ogrid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .ogrid button {
-      text-align: left;
-      background: #ffffff14;
-      color: #fff;
-      border: 1px solid #ffffff30;
-      border-radius: 18px;
-      padding: 14px;
-    }
-    .ogrid button b {
-      display: block;
-      font-size: 16px;
-      margin-bottom: 4px;
-    }
-    .ogrid button span {
-      font-weight: 400;
-      font-size: 13px;
-      color: #d7e8e0;
-    }
-    .otabs {
+    .tbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin: 10px 0;
-    }
-    .otabs button {
-      padding: 9px 12px;
-      font-size: 13px;
-    }
-    dialog textarea {
-      width: 100%;
-      font: 16px/1.4 system-ui;
-      border: 1px solid #d6dacf;
-      border-radius: 14px;
-      padding: 12px;
-      background: #fffdf8;
-      color: inherit;
-      margin: 6px 0;
-    }
-    .ofacts {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin: 10px 0;
-    }
-    .ofacts div {
-      background: #eeebde;
-      border-radius: 14px;
-      padding: 10px;
-      font-size: 12px;
-    }
-    .ofacts b {
-      display: block;
-      font-size: 15px;
-    }
-    .oans {
-      background: #fffdf8;
-      border: 1px solid #e3ddcf;
-      border-radius: 16px;
-      padding: 4px 14px;
-      margin: 10px 0;
-    }
-    .obars div {
-      display: grid;
-      grid-template-columns: 8.5em minmax(0, 1fr) 2em;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
+      margin: 14px 0;
+    }
+    .tbar select {
+      flex: 1;
+      min-width: 200px;
+    }
+    .tkpi {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .tkpi div {
+      background: #124d3e;
+      color: #fff;
+      border-radius: 18px;
+      padding: 14px;
       font-size: 13px;
-      margin: 5px 0;
     }
-    .obars i {
+    .tkpi b {
       display: block;
-      height: 10px;
-      border-radius: 5px;
-      background: #ae512b;
+      font: 26px/1.1 Georgia;
+      margin-bottom: 4px;
     }
-    .obars b {
-      text-align: right;
+    .tgrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
     }
-    .oli {
-      padding-left: 14px;
-      position: relative;
-      margin: 6px 0;
+    .tcard {
+      background: #fffdf8;
+      border: 1px solid #e6e0d2;
+      border-radius: 20px;
+      padding: 16px;
     }
-    .oli:before {
-      content: '';
-      position: absolute;
-      left: 2px;
-      top: 0.6em;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #ae512b;
+    .tcard h3 {
+      margin: 0 0 10px;
+      font: 20px Georgia;
+    }
+    #tadAi {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    #tadAi button {
+      text-align: left;
+      border-radius: 16px;
+      padding: 12px;
+    }
+    #tadAi button b {
+      display: block;
+      margin-bottom: 3px;
+    }
+    #tadAi button span {
+      font-weight: 400;
+      font-size: 12px;
+      color: #62756e;
     }
     @media (max-width: 730px) {
-      .ogrid {
+      .tkpi,
+      .tgrid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .tgrid {
+        grid-template-columns: minmax(0, 1fr);
       }
     }
   </style>
-  <section class="owners">
-    <h2>Mijozga nima noqulay — AI restoran egasiga aytadi</h2>
+  <main id="vTad" hidden>
+    <h1>Tadbirkor kabineti</h1>
     <small
-      >Mijozlar fikr qoldiradi. AI ularni jamlab, har bir restoran egasiga eng ko‘p takrorlanayotgan
-      muammolarni va ularni tuzatish rejasini beradi. Savdo tahlili va talab prognozi ham shu yerda.</small
+      >Restoraningiz natijalari: buyurtmalar, tushum va mijozlar nimadan norozi. AI menejer ularni tahlil
+      qilib, nimani tuzatishni aytadi.</small
     >
-    <div class="row" style="justify-content: flex-start; flex-wrap: wrap; margin-top: 12px">
-      <button class="go" style="background: #ffe2a7; color: #263729" onclick="fbOpen(i)">
-        Mijoz sifatida fikr qoldirish
-      </button>
+    <div class="tbar">
+      <select id="tadSel" aria-label="Restoran"></select>
+      <button class="go" onclick="owner(tadR, 'muammolar')">AI xulosasi →</button>
     </div>
-    <div class="ogrid" id="ogrid"></div>
-  </section>
-  <h2>Toshkentdagi 9 ta maskan</h2>
-  <input
-    type="search"
-    class="filter"
-    placeholder="Restoran yoki taomni qidiring"
-    aria-label="Qidiruv"
-    oninput="filterCards(this.value)"
-  />
-  <p id="nores" hidden>Hech narsa topilmadi. Boshqa taomni yozing.</p>
-  <div class="grid" id="cards"></div>
+    <div class="tkpi" id="tadKpi"></div>
+    <small id="tadNote"></small>
+    <div class="tgrid" style="margin-top: 14px">
+      <div class="tcard">
+        <h3>Mijozlarga nima noqulay</h3>
+        <div class="obars" id="tadBars"></div>
+        <p><b>So‘nggi izohlar</b></p>
+        <div id="tadFb"></div>
+      </div>
+      <div class="tcard">
+        <h3>AI menejer</h3>
+        <div id="tadAi"></div>
+      </div>
+      <div class="tcard">
+        <h3>Taomlar sotuvi</h3>
+        <div id="tadDish"></div>
+      </div>
+      <div class="tcard">
+        <h3>Buyurtmalar va aksiyalar</h3>
+        <div class="row" style="flex-wrap: wrap; justify-content: flex-start">
+          <button class="go" onclick="panel(1)">Buyurtmalar</button>
+          <button onclick="panel(2)">Oshxona</button>
+          <button onclick="panel(3)">Admin</button>
+          <button onclick="owner(tadR, 'elon')">Aksiya e’lon qilish</button>
+        </div>
+        <p><b>Faol aksiyalar</b></p>
+        <div id="tadPromo"></div>
+      </div>
+    </div>
+  </main>
   <footer>
     <small
       >Toshkent · Mustaqil demo. Tasvirlar orasida AI yaratgan interyerlar bor. 3D zallar, taomlar va narxlar
@@ -810,22 +919,18 @@
     }
     choose(5)
   </script>
-  <script src="ai.js?v=2"></script>
-  <script src="feedback.js?v=1"></script>
-  <script src="promos.js?v=1"></script>
-  <script src="owner.js?v=3"></script>
+  <script src="ai.js?v=6"></script>
+  <script src="feedback.js?v=6"></script>
+  <script src="promos.js?v=6"></script>
+  <script src="owner.js?v=6"></script>
   <script>
     prRender()
   </script>
-  <script>
-    ogrid.innerHTML = ownerTasks
-      .map(
-        ([k, t, d]) =>
-          '<button onclick="owner(i,\'' + k + '\')"><b>' + t + '</b><span>' + d + '</span></button>',
-      )
-      .join('')
-  </script>
-  <script src="orders.js?v=10"></script>
+  <script src="tad.js?v=1"></script>
+  <script src="orders.js?v=6"></script>
   <script src="three.js"></script>
   <script src="hall.js?v=9"></script>
+  <script>
+    tadInit()
+  </script>
 </html>

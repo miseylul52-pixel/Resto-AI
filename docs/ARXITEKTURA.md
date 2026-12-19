@@ -19,6 +19,7 @@ Bu hujjat ustozlar va hakamlar loyihani tez tushunishi uchun yozilgan: qaysi fay
 | `owner.js` | **AI menejer (restoran egasi uchun).** Buyurtmalar va mijoz fikrlaridan statistika yig'adi va AI'dan vazifaga qarab xulosa so'raydi: mijoz shikoyatlari, savdo tahlili, ertangi talab, menyu va narx, aksiya posti, sharhga javob, erkin savol |
 | `feedback.js` | **Mijoz fikrlari.** Baho (1–5), shikoyat turlari va izohni saqlaydi; har bir restoran bo'yicha shikoyatlar statistikasini hisoblaydi |
 | `promos.js` | **Aksiyalar va yangi taomlar.** Egasi e'lon qiladi (matnni AI yozib berishi mumkin), mijozlar bosh sahifada ko'radi, AI ofitsiant tavsiyada eslatadi |
+| `tad.js` | **Ikki ko‘rinish.** Mijoz sahifasi (restoranlar, AI ofitsiant, aksiyalar) va Tadbirkor kabineti (`#tadbirkor`: buyurtmalar, tushum, o‘rtacha baho, shikoyatlar diagrammasi, AI menejer) |
 | `orders.js` | Bron va yetkazib berish buyurtmalari; Mijoz, Tadbirkor, Oshxona, Admin panellari va buyurtma holatlari |
 | `gallery.js`, `hall.js`, `three.js` | Restoran suratlari, 3D virtual zal (Three.js) va stol tanlash |
 | `dining.css` | Dizayn uslublari |

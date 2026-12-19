@@ -83,6 +83,7 @@ function prActive() {
   return all.length ? all : prSample
 }
 function prRender() {
+  window.tadRender?.()
   const el = document.getElementById('promos')
   if (!el) return
   const list = prActive().slice(0, 12)

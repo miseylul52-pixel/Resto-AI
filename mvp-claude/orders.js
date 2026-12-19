@@ -183,20 +183,23 @@ function panel(which = 1) {
   cache = ''
   show(
     pages[role],
-    '<div class="roles inside">' +
-      pages
-        .map(
-          (p, j) =>
-            '<button class="' +
-            (j === role ? 'go' : '') +
-            '" onclick="panel(' +
-            j +
-            ')">' +
-            ['Mijoz', 'Tadbirkor', 'Oshxona', 'Admin'][j] +
-            '</button>',
-        )
-        .join('') +
-      '</div>' +
+    (role === 0
+      ? ''
+      : '<div class="roles inside">' +
+        pages
+          .map(
+            (p, j) =>
+              '<button class="' +
+              (j === role ? 'go' : '') +
+              '" onclick="panel(' +
+              j +
+              ')">' +
+              ['Mijoz', 'Tadbirkor', 'Oshxona', 'Admin'][j] +
+              '</button>',
+          )
+          .slice(1)
+          .join('') +
+        '</div>') +
       (role === 1
         ? '<button class="go wide" onclick="owner(filterR<0?i:filterR)">AI menejer · tahlil va maslahat →</button>'
         : '') +
@@ -366,6 +369,7 @@ async function refresh() {
         new Date().toLocaleTimeString('uz-UZ', { timeZone: 'Asia/Tashkent' }) +
         (dbOk ? ' · umumiy baza' : ' · faqat shu qurilmada saqlanadi')
     renderOrders()
+    window.tadRender?.()
   } catch {
     if (document.getElementById('sync'))
       document.getElementById('sync').textContent = 'Aloqa uzildi. Qayta ulanmoqda…'
