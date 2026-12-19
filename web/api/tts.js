@@ -40,10 +40,46 @@ function pcmToWav(pcm, rate) {
   return Buffer.concat([head, pcm])
 }
 
+// Diagnostika: har bir TTS modeli javob beryaptimi (ovozsiz, faqat holat)
+async function check(key, res) {
+  if (!key) return res.status(200).json({ key: false })
+  const out = []
+  for (const model of MODELS) {
+    try {
+      const r = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: 'Say: Salom' }] }],
+            generationConfig: {
+              responseModalities: ['AUDIO'],
+              speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } },
+            },
+          }),
+          signal: AbortSignal.timeout(20_000),
+        },
+      )
+      const d = await r.json().catch(() => ({}))
+      out.push({
+        model,
+        status: r.status,
+        audio: !!d.candidates?.[0]?.content?.parts?.[0]?.inlineData,
+        error: d.error?.message?.slice(0, 160),
+      })
+    } catch (e) {
+      out.push({ model, error: String(e?.name || e) })
+    }
+  }
+  return res.status(200).json({ key: true, voice: VOICE, out })
+}
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store')
-  if (req.method !== 'POST') return res.status(405).json({ code: 'method' })
   const key = process.env.GEMINI_API_KEY
+  if (req.method === 'GET') return check(key, res) // tekshiruv: /api/tts?check=1
+  if (req.method !== 'POST') return res.status(405).json({ code: 'method' })
   if (!key) return res.status(500).json({ code: 'no_key' })
 
   const text = String(req.body?.text || '')
