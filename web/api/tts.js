@@ -52,7 +52,7 @@ async function check(key, res) {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: 'Say: Salom' }] }],
+            contents: [{ parts: [{ text: 'Say warmly: Assalomu alaykum! Xush kelibsiz!' }] }],
             generationConfig: {
               responseModalities: ['AUDIO'],
               speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } },
@@ -65,7 +65,10 @@ async function check(key, res) {
       out.push({
         model,
         status: r.status,
-        audio: !!d.candidates?.[0]?.content?.parts?.[0]?.inlineData,
+        audio: !!(d.candidates?.[0]?.content?.parts || []).find((p) => p.inlineData),
+        finish: d.candidates?.[0]?.finishReason,
+        parts: (d.candidates?.[0]?.content?.parts || []).map((p) => Object.keys(p).join('+')),
+        feedback: d.promptFeedback?.blockReason,
         error: d.error?.message?.slice(0, 160),
       })
     } catch (e) {
