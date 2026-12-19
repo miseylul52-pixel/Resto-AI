@@ -1,4 +1,4 @@
-let chair=0
+let chair=0;window.resetChair=()=>chair=0
 const css=document.createElement('style')
 css.textContent=`
 #hall{position:fixed;inset:0;z-index:10;background:#241911;color:#fff;overflow:hidden;isolation:isolate}
@@ -34,8 +34,9 @@ function visit(photo=false){
  [[-3.3,-2],[.6,.2],[3.95,1.25]],
  [[-3.8,.8],[0,-1],[3.8,.8]]
  ]
+ layouts.push([[-3,-1],[0,1.4],[3.7,-2.2]],[[-3.6,.5],[.45,-1.55],[3.95,1.4]],[[-3,1.45],[-.65,-1.15],[3.25,.15]],[[-3,-2],[.65,.25],[4,-1.25]])
  const seats=layouts[i]
- const accent=['#125346','#962c22','#b4d0dc','#99282d','#8d4729'][i],wood=['#72412c','#825335','#965236','#392623','#59352a'][i],brass='#dda859',ivory='#ffe3b1'
+ const accent=['#125346','#962c22','#b4d0dc','#99282d','#8d4729','#217678','#73203a','#dc9286','#323349'][i],wood=['#72412c','#825335','#965236','#392623','#59352a','#eddbb4','#653528','#ecd6ba','#272734'][i],brass='#dda859',ivory='#ffe3b1'
  S.background=new T.Color('#ffe0a8');S.fog=new T.FogExp2('#e6ae73',.021)
  function resize(){let w=h.clientWidth,l=h.clientHeight,f=high?Math.min(3840/Math.max(w,l),Math.sqrt(8294400/w/l)):Math.min(devicePixelRatio,1.55,1800/Math.max(w,l));C.aspect=w/l;C.fov=w<l?72:56;C.updateProjectionMatrix();r.setSize(Math.round(w*f),Math.round(l*f),false)}
  resize();window.addEventListener('resize',resize)
@@ -45,24 +46,24 @@ function visit(photo=false){
  function put(p,t,c,x,y,z,w,d,b){let m=typeof c==='string'?mats[c]??=(c[0]==='!'?new T.MeshBasicMaterial({color:c.slice(1)}):new T.MeshStandardMaterial({color:c,roughness:c===brass?.32:.76,metalness:c===brass?.36:0})):c
  let a=new T.Mesh(geos[t],m);p.add(a);a.position.set(x,y,z);a.scale.set(w,d,b);return a}
  const B=(p,...a)=>put(p,0,...a),E=(p,...a)=>put(p,1,...a),D=(p,...a)=>put(p,2,...a)
- S.add(new T.HemisphereLight(i===2?0xe3efff:0xfff1de,0xe3ad8a,i===4?1.12:1.65))
- let sun=new T.DirectionalLight(0xffe1b2,2);sun.position.set(-4,7,3);S.add(sun)
+ S.add(new T.HemisphereLight(i===2?0xe3efff:0xfff1de,0xe3ad8a,[3,4,6,8].includes(i)?.85:1.44))
+ let sun=new T.DirectionalLight(i===8?0x898aff:0xffecd3,[3,6,8].includes(i)?.78:1.68);sun.position.set(-4,7,3);S.add(sun)
  if(!r.cpu){
  r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap
  sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.018
  Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.2,far:25});sun.shadow.camera.updateProjectionMatrix()
  for(let [x,z] of seats){let light=new T.PointLight(i===2?0xffe2ba:0xffbf73,i===4?12:7,4);light.position.set(x,2.74,z);S.add(light)}
  }
- let tex=new T.TextureLoader().load(i===2?'skyline.webp':'garden.webp');tex.colorSpace=T.SRGBColorSpace
+ let tex=new T.TextureLoader().load(i===2?'skyline.webp':'room'+i+'.jpg');tex.colorSpace=T.SRGBColorSpace
  let mural=new T.MeshBasicMaterial({map:tex})
  const loader=new T.TextureLoader()
  function surfaceMat(num,c,rough){
  const map=loader.load('mat'+num+'.webp');map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
  return new T.MeshStandardMaterial({color:c,map,roughness:rough})}
- const oak=surfaceMat(0,0xffe4c8,.45),velvet=surfaceMat(1,0xffffff,.92),stone=surfaceMat(2,[0xffead3,0xdaba94,0xfaf8ef,0xa99389,0xb6a893][i],.55),carved=surfaceMat(3,0xffefd7,.64)
+ const oak=surfaceMat(0,0xffe4c8,.45),velvet=surfaceMat(1,0xffffff,.92),stone=surfaceMat(2,[0xffead3,0xdaba94,0xfaf8ef,0xa99389,0xb6a893,0xfff6df,0x915e46,0xffeee1,0x707085][i],.55),carved=surfaceMat(3,0xffefd7,.64)
  const materials=[oak,velvet,stone,carved]
  const mould=r.cpu?wood:carved,timber=r.cpu?wood:oak
- const theme=surfaceMat('X'+[0,1,0,2,3][i],0xffffff,.72)
+ const theme=surfaceMat('X'+[0,1,0,2,3,0,1,3,2][i],0xffffff,.72)
  materials.push(theme)
  const dark='#241d1d',gold='!#ffcf7a',sand='#e5c68f'
  function surround(fn){for(let k=0;k<4;k++){let w=group(room);w.rotation.y=k*Math.PI/2;fn(w,k)}}
@@ -183,14 +184,40 @@ function visit(photo=false){
  })
  for(let z=-6;z<=6;z+=2){B(room,dark,0,4.16,z,14,.32,.29);B(room,gold,0,4,z,12,.023,.049)}
  }
- ;[plovHall,caravan,terrace,sushi,grill][i]()
+ function atelier(){
+ const bright=i===5||i===7
+ floor(i===6?timber:stone,i===5?'#b59b80':wood,i===6?.7:1.4)
+ B(room,bright?'#f7e6ce':dark,0,5.45,0,14,.16,14)
+ const photo=loader.load('room'+i+'.jpg');photo.colorSpace=T.SRGBColorSpace
+ const backdrop=new T.MeshBasicMaterial({map:photo});materials.push(backdrop)
+ surround((w,j)=>{
+ B(w,bright?ivory:dark,0,2.7,-7,14,5.5,.16)
+ if(j%2===0){B(w,backdrop,0,2.7,-6.85,8.9,5.4,.07)}
+ else if(i===8||i===7){outside(w);B(w,backdrop,0,2.6,-6.85,12,5,.06)}
+ else for(let x of [-3.4,0,3.4]){if(i===6)shelving(w,x);else B(w,theme,x,2,-6.8,3.2,3.95,.05)}
+ if(i===5||i===6){
+ for(let x of [-5.1,-1.7,1.7,5.1]){arch(w,x,1.67,2.8,-6.36,i===5?brass:timber)}
+ for(let x of [-6.8,-3.4,0,3.4,6.8]){pole(w,x,1.41,-6.34,.3,2.82,i===5?ivory:timber);D(w,brass,x,2.76,-6.34,.5,.14,.5)}
+ }else for(let x=-6;x<=6;x+=2){B(w,i===8?dark:ivory,x,2.6,-6.45,.095,5.3,.1);B(w,i===8?'!#d85aff':gold,x,4.85,-6.34,2,.035,.04)}
+ })
+ if(i===5){
+ for(let k=0;k<3;k++)for(let j=0;j<24;j++){let a=Math.PI*j/12,v=1.24-.34*k;D(room,j%2?gold:'!#fff8e2',v*Math.cos(a),4.84-k*.38,v*Math.sin(a),.066,.8+.2*Math.sin(a*4),.066)}
+ for(let x of [-5,5])plant(x,-3,1.5)
+ }else if(i===6){for(let z of [-4,0,4]){let w=group(room,0,0,z);arch(w,0,4,1.27,0,timber);for(let x of [-4,4])D(w,timber,x,.64,0,.36,1.28,.36)}}
+ else if(i===7){for(let x of [-5.3,-4.3,-3.3,-2.3,-1.3,-.3,.7,1.7,2.7,3.7,4.7]){
+ B(room,ivory,x,.46,-4.15,1,.92,1.05);B(room,brass,x,1.21,-4.15,.025,.65,.025)
+ for(let y of [.95,1.22,1.51]){B(room,'#fff1db',x,y,-4.15,1,.034,1);for(let a of [-.27,.27]){D(room,'#cd8260',x+a,y+.066,-4,.36,.12,.36);E(room,'#c02739',x+a,y+.17,-4,.11,.1,.11)}}}
+ }else{for(let x=-5;x<=5;x+=2)B(room,'!#7cbaff',x,5.25,0,.055,.04,13)}
+ }
+ ;[plovHall,caravan,terrace,sushi,grill,atelier,atelier,atelier,atelier][i]()
+ 
  const shadeTex=document.createElement('canvas');shadeTex.width=shadeTex.height=128
  const ctx=shadeTex.getContext('2d'),grad=ctx.createRadialGradient(64,64,0,64,64,64)
  grad.addColorStop(0,'#1c0c02ac');grad.addColorStop(.65,'#1d0d044d');grad.addColorStop(1,'#1d0d0400')
  ctx.fillStyle=grad;ctx.fillRect(0,0,128,128)
  const sm=new T.MeshBasicMaterial({map:new T.CanvasTexture(shadeTex),transparent:true,depthWrite:false})
  geos.push(new T.PlaneGeometry(1,1))
- const shadow=(p,x,z,w,b)=>{if(r.cpu)return E(p,'#754f37',x,.001,z,w,.012,b)
+ const shadow=(p,x,z,w,b)=>{if(r.cpu)return E(p,'#795e4b',x,.001,z,w,.012,b)
  let obj=put(p,4,sm,x,.005,z,w*1.4,b*1.4,1);obj.rotation.x=-Math.PI/2;return obj}
  const curved=new T.CylinderGeometry(.365,.341,.54,30,1,true,-1.17,2.34)
  const upholstery=new T.MeshStandardMaterial({color:accent,side:T.DoubleSide,roughness:.91})
@@ -200,11 +227,11 @@ function visit(photo=false){
  B(g,wood,0,.235,0,.82,.4,.59);B(g,accent,0,.47,0,.88,.13,.65);B(g,theme,0,.74,.29,.84,.52,.13)
  for(let k of [-1,1])E(g,brass,k*.347,.57,0,.16,.16,.59)
  return}
- if(i===2){pole(g,0,.23,0,.056,.46,brass);D(g,brass,0,.04,0,.43,.046,.43);E(g,accent,0,.48,0,.67,.18,.6);E(g,accent,0,.66,.22,.65,.41,.18);return}
+ if(i===2||i===7){pole(g,0,.23,0,.056,.46,brass);D(g,brass,0,.04,0,.43,.046,.43);E(g,accent,0,.48,0,.67,.18,.6);E(g,accent,0,.66,.22,.65,.41,.18);return}
  if(i===3){B(g,wood,0,.2,0,.53,.4,.45);B(g,accent,0,.44,0,.57,.093,.49)
  for(let u of [-.247,.247])B(g,dark,u,.68,.22,.035,.54,.05)
  for(let j=0;j<3;j++)B(g,wood,0,.73+j*.09,.23,.53,.065,.044);return}
- if(i===4){B(g,dark,0,.2,0,1.2,.4,.57);B(g,accent,0,.44,0,1.24,.17,.61);B(g,wood,0,.65,.29,1.28,1,.1)
+ if(i===4||i===8){B(g,dark,0,.2,0,1.2,.4,.57);B(g,accent,0,.44,0,1.24,.17,.61);B(g,wood,0,.65,.29,1.28,1,.1)
  for(let n=-4;n<=4;n++)E(g,accent,n*.136,.795,.235,.19,.76,.21);return}
  for(let u of [-.23,.23])for(let v of [-.21,.21])D(g,wood,u,.23,v,.055,.46,.055)
  E(g,accent,0,.47,0,.65,.18,.62)
@@ -215,11 +242,11 @@ function visit(photo=false){
  E(g,brass,xx,1.044,zz,.109,.027,.04).rotation.y=angle}
  }
  const extras=[[[-4,4.75],[4,4.75]],[[-3.85,-2.8],[3.85,-2.8]],[[4,3.95],[-4.2,-3.2]],[[4,-2.3],[-4,2.3]],[[4.12,4.7],[-4.12,4.7]]]
- for(let [x,z] of [...seats,...extras[i]]){
+ for(let [x,z] of [...seats,...(extras[i]||[])]){
  let g=group(room,x,0,z)
- if(i===1||i===3||i===4){B(g,timber,0,.76,0,1.52,.12,1.52);B(g,accent,0,.827,0,.41,.012,1.53)}
+ if(i===1||i===3||i===4||i===6||i===8){B(g,timber,0,.76,0,1.52,.12,1.52);B(g,accent,0,.827,0,.41,.012,1.53)}
  shadow(g,0,0,2.45,2.5)
- D(g,wood,0,.39,0,.29,.78,.29);D(g,brass,0,.08,0,.73,.09,.73);if(i===0||i===2){D(g,i===2?'#f7efe3':r.cpu?wood:oak,0,.78,0,1.68,.11,1.68);D(g,brass,0,.79,0,1.69,.022,1.69)}
+ D(g,wood,0,.39,0,.29,.78,.29);D(g,brass,0,.08,0,.73,.09,.73);if(i===0||i===2||i===5||i===7){D(g,i===5?'#724e34':[2,7].includes(i)?'#f7efe3':r.cpu?wood:oak,0,.78,0,1.68,.11,1.68);D(g,brass,0,.79,0,1.69,.022,1.69)}
  if(!r.cpu){D(g,accent,0,.839,0,.81,.005,.81);for(let d of [.78,.73,.48]){put(g,3,brass,0,.844,0,d,d,.08).rotation.x=Math.PI/2}}
  for(let a=0;a<4;a++){let t=group(g);t.rotation.y=a*Math.PI/2
  if(a===0||a===2||a===3&&i!==4)seat3(t,0,1.08,0)
@@ -228,6 +255,8 @@ function visit(photo=false){
  B(t,brass,-.21,.85,.56,.012,.012,.22);for(let k=0;k<4;k++)B(t,brass,-.225+k*.009,.85,.44,.004,.008,.06);
  B(t,accent,-.217,.843,.56,.095,.009,.244);E(t,'#fcf3d8',-.26,.891,.43,.128,.093,.128);D(t,accent,-.26,.914,.43,.119,.01,.119);D(t,'#9a5a20',-.26,.928,.43,.098,.004,.098)
  for(let k=0;k<16;k++){let a=k*Math.PI/8;E(t,'#225277',.154*Math.sin(a),.864,.56+.154*Math.cos(a),.012,.004,.018)}}
+ if(i===8){D(g,dark,0,.87,0,.66,.06,.66);for(let j=-6;j<=6;j++)B(g,brass,j*.044,.91,0,.012,.012,.31+(.28-Math.abs(j)*.04));D(g,'#787783',0,3.76,0,.32,3.28,.32);D(g,dark,0,2.13,0,.61,.27,.61);D(g,gold,0,1.98,0,.55,.025,.55);continue}
+ if(i===7||i===5){D(g,brass,0,1,0,.135,.31,.135);for(let j=0;j<12;j++)E(g,j%3?'#fff3df':'#ec9397',Math.sin(j)*.112,1.17+.06*Math.cos(j*3),Math.cos(j)*.112,.135,.14,.135);continue}
  D(g,brass,0,.86,0,.12,.04,.12);D(g,ivory,0,.95,0,.087,.15,.087);E(g,'!#ffdd90',0,1.05,0,.026,.062,.026)
  if(i===2){E(g,'!#fff1c1',0,1.19,0,.24,.18,.24);continue}
  D(g,brass,0,3.98,0,.025,1.79,.025);if(i===3){D(g,'!#ffd6a1',0,3.1,0,.44,.73,.44);for(let y=-3;y<=3;y++)D(g,wood,0,3.1+y*.1,0,.45,.01,.45)}
@@ -282,10 +311,10 @@ function visit(photo=false){
  volume(upper,[[586,412,535,4,198],[606,410,531,6,198],[648,393,489,6,202],[676,392,452,4,200]],875)
  }
  const markers=seats.map((x,j)=>{let el=document.createElement('button');el.className='spot';el.textContent=(j+1)+' · O‘tirish';el.onclick=()=>sit(j);h.append(el);return el})
- ui.innerHTML='<p>'+['Koshinli ayvon','Gilamli ravoqlar','Shahar ustidagi terassa','Sushi bari','Gril va kamin'][i]+' · Stol tanlang</p><button id=prev>←</button><button class=gold id=sitBtn>2-stolga o‘tirish</button><button id=next>→</button>'
+ ui.innerHTML='<p>'+['Koshinli ayvon','Gilamli ravoqlar','Shahar ustidagi terassa','Sushi bari','Gril va kamin','Billur qandillar','G‘ishtli ravoqlar','Qandolat vitrinalari','Koreys grili'][i]+' · Stol tanlang</p><button id=prev>←</button><button class=gold id=sitBtn>2-stolga o‘tirish</button><button id=next>→</button>'
  function select(d){chosen=(chosen+d+3)%3;yaw=Math.atan2(-seats[chosen][0],5.27-seats[chosen][1]);pitch=0;sitBtn.textContent=(chosen+1)+'-stolga o‘tirish'}
  prev.onclick=()=>select(-1);next.onclick=()=>select(1)
- chosen=1;sitBtn.onclick=()=>sit(chosen)
+ chosen=1;if(photo)sit(chair);else sitBtn.onclick=()=>sit(chosen)
  function sit(j){chair=j;[tx,tz]=seats[j];phase=1;start=performance.now();markers.forEach(e=>e.remove());ui.innerHTML='<p>Stolga yaqinlashyapsiz…</p>'}
  function speak(t){if(window.speechSynthesis){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='uz-UZ';speechSynthesis.speak(u)}}
  function offer(){
@@ -293,22 +322,22 @@ function visit(photo=false){
  h.style.backgroundImage='url('+i+'.jpg)'
  
  let dish=menu()[0],count=basket.reduce((a,b)=>a+b,0)
- let msg=count?'Tanlagan menyuingiz tayyor. Buyurtmani ko‘rib chiqamizmi?':'Xush kelibsiz! '+dish[0]+'ni tavsiya qilaman. Bir porsiya '+money(dish[1])+'.'
- ui.innerHTML='<article><div class=portrait><img alt="Ofitsiant" src="host'+i+'.jpg"><p>'+places[i][0]+' · '+(chair+1)+'-stol</p></div><form><b>AI ofitsiant</b>　<button type=button id=voice>Ovoz</button><div>'+msg+'</div><figure><img class=dish src="dish'+(2*i)+'.jpg" alt=""><figcaption>'+dish[0]+'<small>'+money(dish[1])+'</small></figcaption></figure><input id=request aria-label="So‘rov"><button class=gold>Tavsiya olish</button> <button type=button id=accept>'+(count?'Savat':'Taomni tanlash')+'</button></form></article>'
+ let msg=count?'Savatingiz tayyor. Buyurtmani ko‘rib chiqamizmi?':'Xush kelibsiz! '+dish[0]+'ni tavsiya qilaman. Bir porsiya '+money(dish[1])+'.'
+ ui.innerHTML='<article><div class=portrait><img alt="Ofitsiant" src="host'+i+'.jpg"><p>'+places[i][0]+' · '+(chair+1)+'-stol</p></div><form><b>AI ofitsiant</b>　<button type=button id=voice>Ovoz</button><div>'+msg+'</div><figure><img class=dish src="dish'+dishId(i,0)+'.jpg" alt=""><figcaption>'+dish[0]+'<small>'+money(dish[1])+'</small></figcaption></figure><input id=request aria-label="So‘rov"><button class=gold>Tavsiya olish</button> <button type=button id=accept>'+(count?'Savat':'Taomni tanlash')+'</button></form></article>'
  request.value=n+' kishiga '+n*140+' ming, '+dish[0];request.onfocus=()=>request.select()
  voice.onclick=()=>speak(msg)
  accept.onclick=()=>{if(!count)basket[0]=n;exit();food()}
  ui.querySelector('form').onsubmit=e=>{e.preventDefault();query.value=request.value
- let old=i,copy=basket.slice(),guests=n
- recommend()
+ let old=i,copy=basket.slice(),guests=n,oldSeat=chair
+ recommend();chair=oldSeat
  let result=body.textContent,ok=title.textContent.startsWith('✦'),other=i!==old
  box.close()
  if(!ok){n=guests;ui.querySelector('form div').textContent=result;return}
- if(other){let alt=places[i][0];choose(old);basket=copy;n=guests
+ if(other){let alt=places[i][0];choose(old);chair=oldSeat;basket=copy;n=guests
  ui.querySelector('form div').textContent='Bu so‘rov uchun '+alt+' mosroq. Boshqa zalga o‘tish uchun tavsiyani oching.'
  accept.textContent='Tavsiyani ochish';accept.onclick=()=>{exit();recommend()};return}
  let idx=basket.findIndex(q=>q>0)
- ui.querySelector('figure img').src='dish'+(idx<2?2*i+idx:idx+8)+'.jpg'
+ ui.querySelector('figure img').src='dish'+dishId(i,idx)+'.jpg'
  ui.querySelector('figcaption').textContent=menu()[idx][0]
  let text=menu().map((d,k)=>basket[k]?basket[k]+' × '+d[0]:'').filter(Boolean).join(', ')+'. Jami '+money(total())
  ui.querySelector('form div').textContent=text;voice.onclick=()=>speak(text);accept.textContent='Savat';accept.onclick=()=>{exit();food()}}
@@ -349,11 +378,11 @@ function visit(photo=false){
  C.rotateY(yaw*(1-ease(t/.6))+(phase===3?yaw:0));C.rotateX(pitch*(phase===3?1:1-ease(t/.6)))
  if(t>=3.7&&phase===1){phase=2;yaw=pitch=0;ui.innerHTML='<p>'+ (chair+1)+'-stol · Ofitsiant kelyapti</p>'}
  if(t>8.45&&phase===2&&!ui.dataset.ready&&(ui.dataset.ready=1))ui.innerHTML="<p>Buyurtmangizni eshitaman</p>"
- if(t>11&&phase===2){phase=3;yaw=pitch=0;offer()}
+ if(t>8.7&&phase===2){phase=3;yaw=pitch=0;offer()}
  }
  waiter.visible=phase>=2;floorShadow.visible=waiter.visible
  r.render(S,C);frame=requestAnimationFrame(tick)}
- if(photo){markers.forEach(el=>el.remove());phase=3;offer()}else tick(performance.now())
+ tick(performance.now())
 }
 // Lightweight perspective renderer for devices without WebGL.
 function soft3d(T){
@@ -423,12 +452,12 @@ function soft3d(T){
  if(poly.length<3)continue
  let coords=poly.map(([X,Y,Z])=>[W/2+F*X/Z,H/2-F*Y/Z]),[u,v,q]=coords
  if((v[0]-u[0])*(q[1]-u[1])>(v[1]-u[1])*(q[0]-u[0]))continue
- queue.push({z:w>10?100:Math.min(...poly.map(k=>k[2]))*.25+z*.75,coords,color:'#'+col.clone().multiplyScalar(lum).getHexString(),img:o.material.map?.image?.complete?o.material.map.image:null})
+ queue.push({z:o.matrixWorld.elements[13]<0?150+z:w>10?100:Math.min(...poly.map(k=>k[2]))*.25+z*.75,coords,color:'#'+col.clone().multiplyScalar(lum).getHexString(),img:o.material.map?.image?.complete?o.material.map.image:null})
  }
  }else if(z>.33&&kind!=='TorusGeometry'){
  if(w>1.5&&z<.95)return;let cylindrical=kind==='CylinderGeometry',s=F/z,rx=w*s/2,ry=h*s/2
  let vert=Math.hypot(a[4],a[5])/h
- queue.push({z:z-(cylindrical?.12:.25)*w,x:W/2+x*s,y:H/2-y*s,rx,ry:Math.max(.35,ry*vert+rx*(cylindrical||h<.02?1:0)*Math.min(1,Math.abs(y)/Math.max(.7,z))*Math.min(1,h<.02?1:w/h)),angle:Math.atan2(a[4],a[5]),color:'#'+base,cylindrical})
+ queue.push({z:o.matrixWorld.elements[13]<.01?75+z:z-(cylindrical?.12:.25)*w,x:W/2+x*s,y:H/2-y*s,rx,ry:Math.max(.35,ry*vert+rx*(cylindrical||h<.02?1:0)*Math.min(1,Math.abs(y)/Math.max(.7,z))*Math.min(1,h<.02?1:w/h)),angle:Math.atan2(a[4],a[5]),color:'#'+base,cylindrical})
  }
  })
  queue.sort((a,b)=>b.z-a.z)
@@ -436,8 +465,8 @@ function soft3d(T){
  ctx.fillStyle=o.color;ctx.beginPath()
  if(o.actor){drawGuest(hosts);continue}
  if(o.coords){for(let [x,y] of o.coords)ctx.lineTo(x,y);ctx.closePath();ctx.fill()
- if(o.img){let xx=o.coords.map(p=>p[0]),yy=o.coords.map(p=>p[1]),x=Math.min(...xx),y=Math.min(...yy);ctx.save();ctx.clip();let scale=Math.max(W/o.img.width,H/o.img.height),ww=scale*o.img.width,hh=scale*o.img.height;if(o.img.src?.includes('skyline'))ctx.drawImage(o.img,(W-ww)/2,(H-hh)/2-H*.14,ww,hh*1.14);else if(o.img.src?.includes("matX"))ctx.drawImage(o.img,x,y,Math.max(...xx)-x,Math.max(...yy)-y);else ctx.drawImage(o.img,(W-ww)/2,(H-hh)/2,ww,hh);ctx.restore()}}
- else{let {x,y,rx,ry,angle}=o;ctx.ellipse(x,y,rx,ry,angle,0,Math.PI*2);ctx.fill()
+ if(o.img&&o.img.naturalWidth){let xx=o.coords.map(p=>p[0]),yy=o.coords.map(p=>p[1]),x=Math.min(...xx),y=Math.min(...yy);ctx.save();ctx.clip();let scale=Math.max(W/o.img.width,H/o.img.height),ww=scale*o.img.width,hh=scale*o.img.height;if(o.img.src?.includes('skyline'))ctx.drawImage(o.img,(W-ww)/2,(H-hh)/2-H*.14,ww,hh*1.14);else if(o.img.src?.includes("matX"))ctx.drawImage(o.img,x,y,Math.max(...xx)-x,Math.max(...yy)-y);else ctx.drawImage(o.img,(W-ww)/2,(H-hh)/2,ww,hh);ctx.restore()}}
+ else{let {x,y,rx,ry,angle}=o;if(o.z>74&&rx>30){let fade=ctx.createRadialGradient(x,y,0,x,y,rx);fade.addColorStop(0,'#29150988');fade.addColorStop(1,'#321f0e00');ctx.fillStyle=fade}ctx.ellipse(x,y,rx,ry,angle,0,Math.PI*2);ctx.fill()
  if(rx>4&&ry>5){let g=ctx.createLinearGradient(x-rx,y-ry,x+rx,y+ry);g.addColorStop(0,'#fff4cc45');g.addColorStop(.55,'#00000000');g.addColorStop(1,'#16080470');ctx.fillStyle=g;ctx.fill()}}
  }
  }
