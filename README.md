@@ -1,27 +1,31 @@
 # 🍽️ Resto AI
 
-AI Challenge 2026 uchun yaratilgan virtual restoran platformasi.
+AI Challenge 2026 uchun yaratilgan restoran platformasi. **AI restoran egasining muammosini hal qiladi:** mijozlarga nima noqulay bo'lganini aniqlaydi, uni tuzatish rejasini beradi va mijozlarni aksiyalar orqali qaytaradi.
 
-## 🎯 Loyiha maqsadi
-Restoranlarga mijozlarni jalb qilish, xizmat ko‘rsatishni avtomatlashtirish va buyurtmalarni boshqarishni osonlashtirish.
+## 🎯 Muammo
+Restoran egasi mijozlarga nima yoqmayotganini (uzoq kutish, xizmat, narx, shovqin, joy) o'z vaqtida bilmaydi. Mijoz shunchaki boshqa qaytib kelmaydi.
 
-## 🚀 Imkoniyatlari
-- 3D virtual restoran
-- AI ofitsiant va taom tavsiyalari
-- Virtual stol tanlash
-- Onlayn buyurtma
-- Yetkazib berish
-- Tadbirkor boshqaruv paneli
-- Oshxona paneli
-- 
-- Administrator paneli
+## 💡 Yechim
+1. **Mijoz fikri** — mijoz baho qo'yadi va nima noqulay bo'lganini belgilaydi.
+2. **AI menejer** — barcha fikrlarni jamlab, har bir restoran uchun eng muhim muammolarni, yechimni (kim, nima, qachongacha) va natijani o'lchash usulini beradi.
+3. **Aksiyalar va yangi taomlar** — egasi aksiya e'lon qiladi (matnni AI yozib beradi), mijozlar bosh sahifada ko'radi, AI ofitsiant tavsiyada eslatadi.
+4. **AI ofitsiant** — mijozning erkin so'rovini tushunadi ("4 kishiga 300 ming, go'shtsiz, shirinlik ham bo'lsin") va savat tuzadi.
+5. **AI menejer qo'shimcha** — savdo tahlili, ertangi talab prognozi (isrofni kamaytirish), menyu va narx maslahati, sharhga javob.
+
+## 🚀 Boshqa imkoniyatlar
+- 3D virtual zal va stol tanlash
+- Onlayn bron va yetkazib berish
+- Tadbirkor, Oshxona va Admin panellari
 
 ## 🌐 MVP
-https://resto-ai-qiziltepa.swoonyraspberry32.chatgpt.site
+- Claude versiyasi (haqiqiy AI): https://claude.ai/artifact/KkXRU5LbY87uCiNXgVoUEm
+- Birinchi versiya: https://resto-ai-qiziltepa.swoonyraspberry32.chatgpt.site
+
+## 🛠 Texnologiyalar
+HTML, CSS, JavaScript, Three.js (3D zal), Claude AI (AI ofitsiant va AI menejer), Claude baza (buyurtmalar, fikrlar, aksiyalar). Kod: `mvp-claude/` papkasi. Loyiha tuzilishi: [docs/ARXITEKTURA.md](docs/ARXITEKTURA.md).
 
 ## 📍 Hudud
-O‘zbekiston, Toshkent
+O'zbekiston, Toshkent
 
 ## 🏆 AI Challenge 2026
-
 Qiziltepa tuman 2-son texnikumi
