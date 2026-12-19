@@ -1,4 +1,5 @@
 // Resto AI — haqiqiy AI ofitsiant (Claude). AI ishlamasa, eski qoidaga asoslangan recommend() ishlaydi.
+let aiShownAt = 0 // tasodifiy ("arvoh") bosishlardan himoya
 let ai = null,
   aiHist = [],
   aiBudget = null,
@@ -78,6 +79,7 @@ function aiParse(text) {
 }
 
 function aiView(r, note) {
+  aiShownAt = Date.now()
   choose(r.restaurant)
   basket = r.basket.slice()
   n = r.guests
@@ -105,12 +107,18 @@ function aiView(r, note) {
       '<form class=row onsubmit="event.preventDefault();aiAsk(fq.value,true)"><input id=fq aria-label="Keyingi so‘rov" placeholder="Taom so‘rang yoki noroziligingizni yozing" style="flex:1"><button class=go>Yuborish</button></form>' +
       '<div class=row style="justify-content:flex-start;flex-wrap:wrap">' +
       ['Arzonroq', 'Salatsiz', 'Choysiz', 'Boshqa restoran']
-        .map((c) => '<button type=button onclick="aiAsk(\'' + c + '\',true)">' + c + '</button>')
+        .map((c) => '<button type=button onclick="aiChip(\'' + c + '\')">' + c + '</button>')
         .join('') +
       '</div>' +
       '<button class="go wide" onclick="visit()">3D zalni ko‘rish</button><button class=wide onclick="food()">Bron va taom</button><button class=wide onclick="food(true)">Uyga yetkazib berish</button>' +
       '<small>Demo menyu. Allergiyalarni hisobga olmaydi.</small>',
   )
+}
+
+// Tayyor tugmalar: oyna ochilgach 0,8 soniya ichidagi bosish hisobga olinmaydi
+function aiChip(c) {
+  if (Date.now() - aiShownAt < 800) return
+  aiAsk(c, true)
 }
 
 function aiFallback(text, follow, why) {
@@ -127,7 +135,8 @@ async function aiAsk(text, follow = false) {
   text = String(text || '')
     .trim()
     .slice(0, 300)
-  if (!text || aiBusy) return
+  if (!text) return document.getElementById('query')?.focus()
+  if (aiBusy) return
   if (!ai) return aiFallback(text, follow, 'AI faqat Claude’ga kirgan holda ishlaydi')
   if (!follow) {
     aiHist = []
