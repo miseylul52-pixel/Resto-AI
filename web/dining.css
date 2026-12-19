@@ -1,0 +1,546 @@
+body {
+  background: #f8f5ed;
+  color: #222e28;
+  max-width: 1450px;
+}
+header {
+  height: 76px;
+}
+strong {
+  letter-spacing: -1.7px;
+}
+strong em {
+  color: #a36739;
+}
+button {
+  border-radius: 28px;
+  font-weight: 550;
+}
+.hero {
+  height: clamp(420px, 56vh, 620px);
+  border-radius: 20px;
+}
+.shade {
+  background: linear-gradient(90deg, #120e0a99, transparent 70%), linear-gradient(transparent 46%, #17120ea8);
+  padding: 4.5%;
+}
+.shade .go {
+  background: #f7ecd2;
+  color: #312214;
+}
+.shade button:not(.go) {
+  background: #1d151647;
+  color: white;
+  backdrop-filter: blur(16px);
+}
+.tag {
+  color: #ffeac1;
+}
+.shade h1 {
+  margin: 10px 0 20px;
+  letter-spacing: -2px;
+}
+.bar {
+  background: #fffefb;
+  border: 1px solid #eae4d7;
+  box-shadow: 0 10px 34px #211a0c0d;
+  margin: -28px auto 28px;
+  position: relative;
+  width: 94%;
+  border-radius: 19px;
+  padding: 12px;
+}
+.shade {
+  padding-bottom: 64px;
+}
+.bar input {
+  background: transparent;
+  border: none;
+  border-left: 1px solid #ded9cc;
+  border-radius: 0;
+}
+.bar b {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bar img {
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  object-fit: cover;
+}
+.card {
+  font-size: 24px;
+}
+.card img {
+  height: 166px;
+}
+.card small {
+  line-height: 1.6;
+}
+.grid {
+  gap: 20px;
+}
+#list .row {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e3dbce;
+}
+#list button {
+  width: 34px;
+  padding: 6px;
+}
+.dish {
+  height: 74px;
+  width: 74px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+#hall.talk {
+  background-size: cover;
+  background-position: center;
+}
+#hall.talk canvas {
+  visibility: hidden;
+}
+#hall.talk section {
+  inset: 0;
+  align-items: center;
+  background: #1b130f8c;
+  backdrop-filter: blur(9px);
+  z-index: 1;
+  padding-top: 80px;
+  overflow: auto;
+}
+#hall.talk nav {
+  z-index: 3;
+}
+#hall.talk article {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(890px, 98%);
+  overflow: hidden;
+  border-radius: 26px;
+  box-shadow: 0 28px 70px #160e0960;
+  pointer-events: auto;
+  background: #fcf8ee;
+  animation: appear 0.45s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.portrait {
+  position: relative;
+  min-height: 380px;
+}
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 10%;
+  position: absolute;
+}
+.portrait p {
+  position: absolute;
+  bottom: 0;
+  background: linear-gradient(transparent, #100d0ad9);
+  padding: 46px 0 20px;
+  font: 24px Georgia;
+}
+#hall.talk form {
+  background: transparent;
+  color: #262720;
+  width: 100%;
+  padding: 28px;
+}
+#hall.talk form b {
+  font: 26px Georgia;
+}
+#hall.talk button#voice {
+  background: transparent;
+  color: #634f37;
+  padding: 7px 10px;
+  border-color: #d2c8b7;
+}
+#hall.talk form div {
+  font: 18px/1.4 Georgia;
+  padding: 18px 0;
+  clear: both;
+}
+#hall.talk form input {
+  border: 1px solid #d1cabb;
+  border-radius: 12px;
+  background: white;
+  padding: 12px;
+  margin: 16px 0;
+}
+#hall.talk form button {
+  background: #1b473a;
+}
+#hall.talk .gold {
+  background: #e8cc93;
+}
+#hall.talk figure {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #eee7d9;
+  border-radius: 16px;
+  padding: 9px;
+}
+#hall.talk figcaption {
+  font-size: 15px;
+}
+#hall.talk #quality {
+  display: none;
+}
+@media (max-width: 730px) {
+  .grid {
+    gap: 14px;
+  }
+  .bar {
+    padding: 10px;
+    margin-top: -20px;
+  }
+  .bar b {
+    width: auto;
+  }
+  .bar input {
+    flex: 1;
+    min-width: 110px;
+    font-size: 16px;
+    padding: 8px;
+  }
+  .bar button {
+    flex: 1 0 100%;
+  }
+  .bar img {
+    width: 35px;
+    height: 35px;
+  }
+  .hero {
+    height: 410px;
+  }
+  .shade {
+    padding: 20px 20px 48px;
+  }
+  .card img {
+    height: 135px;
+  }
+  .card {
+    font-size: 21px;
+  }
+  #hall.talk section {
+    padding: 64px 8px 10px;
+    align-content: safe center;
+  }
+  #hall.talk article {
+    display: block;
+    width: min(450px, 100%);
+    border-radius: 20px;
+  }
+  .portrait {
+    min-height: 0;
+    height: clamp(170px, 35dvh, 360px);
+  }
+  .portrait img {
+    object-position: 50% 12%;
+  }
+  .portrait p {
+    font-size: 19px;
+    padding: 28px 0 10px;
+  }
+  #hall.talk form {
+    padding: 15px;
+  }
+  #hall.talk form div {
+    font-size: 17px;
+    padding: 10px 0;
+  }
+  #hall.talk form b {
+    font-size: 22px;
+  }
+  .dish {
+    width: 56px;
+    height: 56px;
+  }
+  #hall.talk form input {
+    margin: 10px 0;
+  }
+  #hall.talk form button {
+    font-size: 13px;
+  }
+  dialog {
+    padding: 15px;
+  }
+  #list .row {
+    gap: 6px;
+  }
+}
+@media (max-width: 730px) {
+  .bar b {
+    width: 100%;
+  }
+  .bar input {
+    flex: 1 0 100%;
+    border: 1px solid #eae4d7;
+    border-radius: 12px;
+  }
+}
+.roles {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.roles button,
+.roles .go {
+  padding: 10px 13px;
+}
+.inside {
+  margin: 12px 0;
+}
+.ticket {
+  padding: 12px 16px;
+  background: white;
+  border: 1px solid #ded6c7;
+  margin: 12px 0;
+  border-radius: 18px;
+  overflow-wrap: anywhere;
+}
+.state {
+  background: #e4f3ec;
+  color: #154d38;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.s0 {
+  background: #ffedc4;
+  color: #804918;
+}
+.s5 {
+  background: #ffe0db;
+  color: #922;
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 7px 0;
+}
+.line img {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+}
+#badge {
+  color: #aa4124;
+}
+@media (max-width: 730px) {
+  header {
+    height: auto;
+    flex-wrap: wrap;
+    margin: 14px 0;
+  }
+  .roles {
+    width: 100%;
+  }
+  .roles button,
+  .roles .go {
+    flex: auto;
+    font-size: 12px;
+    padding: 10px 7px;
+  }
+}
+.real {
+  width: 100%;
+  max-height: 54dvh;
+  object-fit: contain;
+  border-radius: 16px;
+}
+a {
+  color: #88532a;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.shade .row {
+  flex-wrap: wrap;
+}
+.shade .row button {
+  font-size: 14px;
+}
+.card img {
+  height: clamp(135px, 14vw, 210px);
+}
+@media (max-width: 540px) {
+  .shade .row {
+    gap: 6px;
+  }
+  .shade .row button {
+    padding: 12px 9px;
+    font-size: 12px;
+  }
+  .shade {
+    padding: 14px 12px 42px;
+  }
+  .hero {
+    height: 385px;
+  }
+  .shade h1 {
+    font-size: 42px;
+  }
+}
+@media (max-width: 360px) {
+  #hall nav button {
+    padding: 9px 7px;
+    font-size: 11px;
+  }
+  #hall nav b {
+    font-size: 14px;
+  }
+  #hall nav {
+    gap: 4px;
+  }
+  #hall section {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 305px) {
+  #hall nav #quality {
+    display: none;
+  }
+}
+.photoSeats {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.photoSeats img {
+  width: 100%;
+  display: block;
+}
+.photoSeats button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  background: #113c32ed;
+  color: white;
+  border: 2px solid #fff4d9;
+  box-shadow:
+    0 0 0 5px #fff4d946,
+    0 3px 12px #0005;
+}
+body {
+  padding-top: env(safe-area-inset-top);
+}
+body {
+  background: #f6f4ee;
+  --tone: #16443a;
+}
+body .go {
+  background: var(--tone);
+}
+.shade .go {
+  background: white;
+  color: #171915;
+}
+.shade .row {
+  flex-wrap: wrap;
+}
+.filter {
+  width: 100%;
+  margin-bottom: 24px;
+  padding: 14px 20px;
+  border-radius: 40px;
+  background: white;
+}
+#cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px 18px;
+}
+.card {
+  position: relative;
+  font-size: 26px;
+}
+.card img {
+  height: clamp(200px, 20vw, 330px);
+  border-radius: 15px;
+}
+.card span {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 6px 11px;
+  border-radius: 30px;
+  color: white;
+  background: #131611b8;
+  font: 600 13px system-ui;
+}
+.card[aria-pressed='true'] img {
+  outline-color: var(--tone);
+}
+#hero {
+  background: #2f2923;
+}
+#hero .pic {
+  object-position: 50% 52%;
+}
+.bar {
+  margin: 18px auto 30px;
+  width: 100%;
+}
+#hall canvas {
+  filter: contrast(1.07) saturate(0.88);
+}
+#hall:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 90px #1a090633;
+  z-index: -1;
+}
+@media (max-width: 730px) {
+  #cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+  .card {
+    font-size: 20px;
+  }
+  .card img {
+    height: 162px;
+  }
+  .shade h1 {
+    font-size: clamp(32px, 9vw, 54px);
+  }
+  .shade {
+    padding: 18px;
+  }
+  .shade .row {
+    gap: 6px;
+  }
+  .shade button,
+  .shade button.go {
+    padding: 11px 13px;
+    font-size: 13px;
+  }
+  #hero {
+    height: 350px;
+  }
+  .bar {
+    margin: 14px 0;
+  }
+  .card span {
+    top: 9px;
+    right: 8px;
+  }
+}

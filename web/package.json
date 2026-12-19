@@ -1,0 +1,6 @@
+{
+  "name": "resto-ai-web",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" }
+}

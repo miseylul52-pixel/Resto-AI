@@ -19,10 +19,17 @@ Restoran egasi mijozlarga nima yoqmayotganini (uzoq kutish, xizmat, narx, shovqi
 
 ## 🌐 MVP
 - Claude versiyasi (haqiqiy AI): https://claude.ai/artifact/KkXRU5LbY87uCiNXgVoUEm
+- Gemini versiyasi (hamma uchun ochiq, Vercel): `web/` papkasi — joylash yo‘riqnomasi pastda
 - Birinchi versiya: https://resto-ai-qiziltepa.swoonyraspberry32.chatgpt.site
 
 ## 🛠 Texnologiyalar
 HTML, CSS, JavaScript, Three.js (3D zal), Claude AI (AI ofitsiant va AI menejer), Claude baza (buyurtmalar, fikrlar, aksiyalar). Kod: `mvp-claude/` papkasi. Loyiha tuzilishi: [docs/ARXITEKTURA.md](docs/ARXITEKTURA.md).
+
+## ☁️ Gemini versiyasini Vercel'ga joylash
+1. vercel.com → GitHub bilan kirish → **Add New → Project** → `resto-ai` repozitoriyasini tanlash.
+2. **Root Directory**: `web`. Framework: **Other**.
+3. **Environment Variables**: `GEMINI_API_KEY` = Google AI Studio kaliti.
+4. **Deploy**. Kalit faqat serverda (`web/api/ai.js`) saqlanadi, brauzerga chiqmaydi.
 
 ## 📍 Hudud
 O'zbekiston, Toshkent

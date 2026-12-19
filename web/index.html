@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="uz">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta
+    name="theme-color"
+    content="#133e35"
+  /><title>Resto AI · Toshkent</title
+  ><meta
+    name="claude:search"
+    content="Resto AI is a demo restaurant platform for nine Tashkent venues with photo halls, a 3D dining room, menus and prices. An AI waiter chats in Uzbek, suggests dishes for a group size and budget, and fills a basket. Visitors can book a table or order delivery, and owner, kitchen and admin panels track demo orders."
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      background: #faf7ef;
+      color: #163c32;
+      font: 15px/1.5 system-ui;
+      max-width: 1280px;
+      padding: 0 4% 70px;
+    }
+    header,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+    }
+    header {
+      height: 80px;
+    }
+    strong,
+    h1,
+    h2 {
+      font: normal 34px Georgia;
+      letter-spacing: -1px;
+    }
+    strong {
+      font-size: 29px;
+      font-weight: bold;
+    }
+    em {
+      color: #ae512b;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #d6dacf;
+      background: #fffdf8;
+      border-radius: 14px;
+      padding: 12px;
+      max-width: 100%;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+    button:hover {
+      filter: brightness(0.91);
+    }
+    .go {
+      background: #124d3e;
+      color: white;
+      border: 0;
+      padding: 15px 22px;
+    }
+    .hero {
+      height: clamp(355px, 49vh, 540px);
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #304238;
+      color: white;
+    }
+    .pic {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .hero img {
+      position: absolute;
+      inset: 0;
+    }
+    .shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #071c17ed, transparent 78%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: start;
+      padding: 4%;
+      pointer-events: none;
+    }
+    .shade button {
+      pointer-events: auto;
+      background: #ffe2a7;
+      color: #263729;
+    }
+    h1 {
+      font-size: clamp(46px, 6vw, 86px);
+      margin: 8px 0;
+    }
+    h2 {
+      margin: 26px 0 16px;
+    }
+    small {
+      display: block;
+      color: #62756e;
+      font-size: 13px;
+    }
+    .tag {
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .card {
+      text-align: left;
+      background: none;
+      border: 0;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 0;
+      font: 22px Georgia;
+    }
+    .card img {
+      height: 145px;
+      border-radius: 18px;
+      margin-bottom: 8px;
+    }
+    .card small {
+      font: 13px system-ui;
+      margin-top: 6px;
+    }
+    .card[aria-pressed='true'] img {
+      border: 3px solid #faf7ef;
+      outline: 3px solid #b95e32;
+      outline-offset: -3px;
+    }
+    .bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 16px;
+      background: #eeebde;
+      border-radius: 20px;
+      margin: 18px 0;
+    }
+    .bar input {
+      flex: 1;
+      min-width: 170px;
+    }
+    .bar b {
+      padding: 0 8px;
+    }
+    dialog {
+      background: #faf7ef;
+      color: inherit;
+      border: 0;
+      border-radius: 24px;
+      padding: 22px;
+      width: min(520px, 96vw);
+      max-height: 90dvh;
+    }
+    dialog::backdrop {
+      background: #031d19aa;
+      backdrop-filter: blur(5px);
+    }
+    dialog h2 {
+      margin: 0;
+      font-size: 28px;
+    }
+    dialog .row {
+      margin: 12px 0;
+    }
+    dialog input,
+    dialog select,
+    .wide {
+      width: 100%;
+      margin: 6px 0;
+    }
+    dialog .hero {
+      height: 38vh;
+      touch-action: none;
+      cursor: grab;
+      margin: 15px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #ddd8ca;
+    }
+    label {
+      flex: 1;
+    }
+    #tour img {
+      width: 170%;
+      max-width: none;
+    }
+    #tour {
+      background: #152923;
+    }
+    #tour img {
+      object-position: center;
+    }
+    p {
+      margin: 14px 0;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    footer {
+      margin-top: 32px;
+    }
+    @media (max-width: 730px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .bar button {
+        flex: 1;
+      }
+      .bar b {
+        width: 100%;
+      }
+      .shade {
+        padding: 22px;
+      }
+      .card img {
+        height: 118px;
+      }
+      header {
+        height: 68px;
+      }
+      header button {
+        font-size: 12px;
+        padding: 10px;
+      }
+      strong {
+        font-size: 24px;
+      }
+      h2 {
+        font-size: 28px;
+      }
+      .hero {
+        height: 345px;
+      }
+      .bar {
+        padding: 12px;
+      }
+      .bar input {
+        width: 100%;
+        flex: auto;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="dining.css?v=9" />
+  <header>
+    <strong>Resto <em>AI</em></strong>
+    <nav class="roles">
+      <button onclick="panel(0)">Buyurtmalarim</button
+      ><button onclick="panel(1)">Tadbirkor <span id="badge"></span></button
+      ><button onclick="panel(2)">Oshxona</button><button onclick="panel(3)">Admin</button>
+    </nav>
+  </header>
+  <small style="margin-bottom: 10px">Toshkent / 9 restoran · Demo buyurtmalar · Zallar namunaviy</small>
+  <div class="hero" id="hero"></div>
+  <form
+    class="bar"
+    onsubmit="
+      event.preventDefault()
+      aiAsk(query.value)
+    "
+  >
+    <b><img id="portrait" alt="" src="host0.jpg" />AI ofitsiant</b
+    ><input id="query" aria-label="Istagingiz" value="4 kishiga 300 ming, osh" /><button class="go">
+      Tavsiya olish →
+    </button>
+  </form>
+  <style>
+    .pgrid {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 6px;
+    }
+    .promo {
+      flex: 0 0 min(270px, 78vw);
+      scroll-snap-align: start;
+      text-align: left;
+      background: #fff6e6;
+      border: 1px solid #f0dcb8;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .promo b {
+      font: 20px/1.2 Georgia;
+    }
+    .pk {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ae512b;
+    }
+    .pt {
+      font-weight: 400;
+      font-size: 14px;
+    }
+    .pnote {
+      width: 100%;
+    }
+  </style>
+  <h2>Aksiyalar va yangi taomlar</h2>
+  <div class="pgrid" id="promos"></div>
+  <style>
+    .owners {
+      margin: 26px 0 6px;
+      padding: 22px;
+      border-radius: 24px;
+      background: #124d3e;
+      color: #fff;
+    }
+    .owners h2 {
+      margin: 0 0 6px;
+      color: #fff;
+    }
+    .owners small {
+      color: #cfe3da;
+    }
+    .ogrid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .ogrid button {
+      text-align: left;
+      background: #ffffff14;
+      color: #fff;
+      border: 1px solid #ffffff30;
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .ogrid button b {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    .ogrid button span {
+      font-weight: 400;
+      font-size: 13px;
+      color: #d7e8e0;
+    }
+    .otabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0;
+    }
+    .otabs button {
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+    dialog textarea {
+      width: 100%;
+      font: 16px/1.4 system-ui;
+      border: 1px solid #d6dacf;
+      border-radius: 14px;
+      padding: 12px;
+      background: #fffdf8;
+      color: inherit;
+      margin: 6px 0;
+    }
+    .ofacts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .ofacts div {
+      background: #eeebde;
+      border-radius: 14px;
+      padding: 10px;
+      font-size: 12px;
+    }
+    .ofacts b {
+      display: block;
+      font-size: 15px;
+    }
+    .oans {
+      background: #fffdf8;
+      border: 1px solid #e3ddcf;
+      border-radius: 16px;
+      padding: 4px 14px;
+      margin: 10px 0;
+    }
+    .obars div {
+      display: grid;
+      grid-template-columns: 8.5em minmax(0, 1fr) 2em;
+      gap: 8px;
+      align-items: center;
+      font-size: 13px;
+      margin: 5px 0;
+    }
+    .obars i {
+      display: block;
+      height: 10px;
+      border-radius: 5px;
+      background: #ae512b;
+    }
+    .obars b {
+      text-align: right;
+    }
+    .oli {
+      padding-left: 14px;
+      position: relative;
+      margin: 6px 0;
+    }
+    .oli:before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 0.6em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ae512b;
+    }
+    @media (max-width: 730px) {
+      .ogrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+  <section class="owners">
+    <h2>Mijozga nima noqulay — AI restoran egasiga aytadi</h2>
+    <small
+      >Mijozlar fikr qoldiradi. AI ularni jamlab, har bir restoran egasiga eng ko‘p takrorlanayotgan
+      muammolarni va ularni tuzatish rejasini beradi. Savdo tahlili va talab prognozi ham shu yerda.</small
+    >
+    <div class="row" style="justify-content: flex-start; flex-wrap: wrap; margin-top: 12px">
+      <button class="go" style="background: #ffe2a7; color: #263729" onclick="fbOpen(i)">
+        Mijoz sifatida fikr qoldirish
+      </button>
+    </div>
+    <div class="ogrid" id="ogrid"></div>
+  </section>
+  <h2>Toshkentdagi 9 ta maskan</h2>
+  <input
+    type="search"
+    class="filter"
+    placeholder="Restoran yoki taomni qidiring"
+    aria-label="Qidiruv"
+    oninput="filterCards(this.value)"
+  />
+  <p id="nores" hidden>Hech narsa topilmadi. Boshqa taomni yozing.</p>
+  <div class="grid" id="cards"></div>
+  <footer>
+    <small
+      >Toshkent · Mustaqil demo. Tasvirlar orasida AI yaratgan interyerlar bor. 3D zallar, taomlar va narxlar
+      namunaviy · AI Challenge demo versiyasi</small
+    >
+  </footer>
+  <dialog id="box">
+    <div class="row">
+      <h2 id="title"></h2>
+      <button onclick="box.close()" aria-label="Yopish">✕</button>
+    </div>
+    <div id="body"></div>
+  </dialog>
+  <script src="gallery.js?v=9"></script>
+  <script>
+    const places = [
+      [
+        'Besh Qozon',
+        'Milliy oshxona',
+        'milliy osh palov guruch to‘y an’anaviy o‘zbek',
+        'Toshkent oshi',
+        52,
+        'Qozon kabob',
+        78,
+      ],
+      [
+        'Caravan',
+        'O‘zbek oshxonasi',
+        'yengil ko‘kat sabzavot go‘shtsiz vegetarian hovli oila milliy',
+        'Ko‘k chuchvara',
+        32,
+        'Qovoqli manti',
+        38,
+      ],
+      [
+        'Sette',
+        'Italiya oshxonasi',
+        'italiya pitsa pizza makaron pasta bolalar italyan',
+        'Margarita pitsasi',
+        59,
+        'Tovuqli pasta',
+        62,
+      ],
+      [
+        'Yaponamama',
+        'Yapon oshxonasi',
+        'sushi baliq yapon dengiz roll losos',
+        'Lososli roll',
+        64,
+        'Tovuqli ramen',
+        55,
+      ],
+      [
+        'MEATme',
+        'Steyk restorani',
+        'kabob gril shashlik steyk go‘sht mol panorama',
+        'Shashlik to‘plami',
+        68,
+        'Mol go‘shtidan steyk',
+        115,
+      ],
+      ['Afsona', 'Zamonaviy o‘zbek', 'manti lagmon xamir milliy', 'Go‘shtli manti', 48, 'Lag‘mon', 54],
+      [
+        'Gruzinsky Dvorik',
+        'Gruzin oshxonasi',
+        'gruzin xinkali pishloq xachapuri',
+        'Xinkali',
+        55,
+        'Ajar xachapurisi',
+        72,
+      ],
+      [
+        'Bon!',
+        'Qahvaxona',
+        'shirinlik desert nonushta qandolat kruassan qulupnay',
+        'Kruassan',
+        25,
+        'Qulupnayli tart',
+        37,
+      ],
+      [
+        'Arisu Sarang',
+        'Koreys oshxonasi',
+        'koreys koreya achchiq bibimbap bulgogi',
+        'Bibimbap',
+        64,
+        'Bulgogi',
+        85,
+      ],
+    ]
+    function dishId(j, k) {
+      return k >= 2 ? k + 8 : j * 2 + k + (j >= 5 ? 2 : 0)
+    }
+    let i = 0,
+      n = 2,
+      basket = [],
+      orders = []
+
+    const money = (v) => (v * 1000).toLocaleString('ru-RU') + ' so‘m',
+      pic = (j) => '<img class=pic alt="' + places[j][0] + ' zali" src="' + j + '.jpg">',
+      menu = () => {
+        let p = places[i]
+        return [
+          [p[3], p[4]],
+          [p[5], p[6]],
+          ['Mavsumiy salat', 18],
+          ['Ko‘k choy', 8],
+        ]
+      },
+      total = () => menu().reduce((s, d, k) => s + d[1] * basket[k], 0)
+    function chairReset() {
+      window.resetChair?.()
+      let f = document.querySelector('.filter')
+      if (f) f.value = ''
+      nores.hidden = true
+    }
+    function choose(j) {
+      i = j
+      chairReset()
+      document.body.dataset.place = j
+      document.body.style.setProperty(
+        '--tone',
+        ['#174663', '#924527', '#4c576c', '#912b32', '#80412a', '#086562', '#75344a', '#a34e57', '#513585'][
+          j
+        ],
+      )
+      portrait.src = 'host' + i + '.jpg'
+      basket = [0, 0, 0, 0]
+      let p = places[i]
+      hero.innerHTML =
+        pic(i) +
+        '<div class=shade><div class=tag>TOSHKENT　 /　 ' +
+        p[1].toUpperCase() +
+        '</div><h1>' +
+        p[0] +
+        '</h1><div class=row><button class=go onclick="visit()">3D zalga kirish</button><button onclick="gallery()">Suratlar</button><button onclick="food()">Menyu</button><button onclick="fbOpen(i)">Fikr bildirish</button></div></div>'
+      cards.innerHTML = places
+        .map(
+          (p, k) =>
+            '<button class=card aria-pressed="' +
+            (k === i) +
+            '" onclick="choose(' +
+            k +
+            ');visit()">' +
+            pic(k) +
+            '<span>3D</span>' +
+            p[0] +
+            '<small>' +
+            p[1] +
+            '<br>' +
+            money(Math.min(p[4], p[6])) +
+            'dan</small></button>',
+        )
+        .join('')
+    }
+    function filterCards(v) {
+      let count = 0
+      ;[...cards.children].forEach((el, k) => {
+        el.hidden = !words(v).every((w) => words(places[k].join(' ')).some((x) => x.includes(w)))
+        if (!el.hidden) count++
+      })
+      nores.hidden = !!count
+    }
+    function show(t, s) {
+      title.textContent = t
+      body.innerHTML = s
+      if (!box.open) box.showModal()
+      box.scrollTop = 0
+    }
+    function photoTour() {
+      show(
+        places[i][0],
+        '<small>3D zalni ko‘rish uchun rasmni suring.</small><div class=hero id=tour>' +
+          pic(i) +
+          '</div><div class=row><button onclick="pan(-.25)">←</button>Virtual zal<button onclick="pan(.25)">→</button></div><button class="go wide" onclick="food()">Stol tanlash va menyu</button><button class=wide onclick="food(true)">Uyga buyurtma berish</button>',
+      )
+      let x,
+        a = 0.5
+      window.pan = (d) => {
+        a = Math.max(0, Math.min(1, a + d))
+        tour.firstChild.style.left = -70 * a + '%'
+      }
+      pan(0)
+      tour.onpointerdown = (e) => {
+        x = e.clientX
+        tour.setPointerCapture(e.pointerId)
+      }
+      tour.onpointermove = (e) => {
+        if (tour.hasPointerCapture(e.pointerId)) {
+          pan((x - e.clientX) / tour.clientWidth)
+          x = e.clientX
+        }
+      }
+    }
+    const words = (s) =>
+      s
+        .toLowerCase()
+        .replace(/[‘’ʻʼ'`]/g, '')
+        .match(/[a-z]+/g) || []
+    function recommend() {
+      let q = query.value.toLowerCase().replace(/(\d) (?=\d{3})/g, '$1'),
+        m = q.match(/(\d+?)\s*(?:ming|000\b)/),
+        limit = m ? +m[1] : Infinity
+      n = +(q.match(/(\d+)\s*(?:kishi|odam|nafar|ta odam)/)?.[1] || 2)
+      if (n < 1 || n > 8) return show('Guruh hajmi', '1 dan 8 kishigacha tanlang.')
+      let w = words(q).map(
+          (x) =>
+            ({
+              plov: 'osh',
+              oshni: 'osh',
+              oshga: 'osh',
+              pizza: 'pitsa',
+              lagmon: 'lagmon',
+              sushini: 'sushi',
+              manti: 'manti',
+              korean: 'koreys',
+              kruasan: 'kruassan',
+            })[x] || x,
+        ),
+        docs = places.map((p) => words([p[0], p[2], p[3], p[5]].join(' '))),
+        v = new Set(docs.flat())
+      let scores = docs.map((d) =>
+        w
+          .filter((t) => v.has(t))
+          .reduce((a, t) => a + Math.log((1 + d.filter((x) => x === t).length) / (v.size + d.length)), 0),
+      )
+      let options = places.flatMap((p, j) =>
+        [0, 1].map((k) => ({
+          j,
+          k,
+          c: p[4 + 2 * k] * n,
+          s: scores[j] + words(p[3 + 2 * k]).filter((t) => w.includes(t)).length,
+        })),
+      )
+      if (!w.some((t) => v.has(t)) && !m)
+        return show(
+          'Taomni aniqlashtiring',
+          '<p>Masalan, “4 kishiga 300 ming, osh” yoki “2 kishiga sushi” deb yozing.</p>',
+        )
+      let best = options.sort((a, b) => b.s - a.s || (w.some((t) => v.has(t)) ? 0 : a.c - b.c))[0]
+      let pick = options.find((a) => a.c <= limit && a.s === best.s)
+      if (!pick)
+        return show(
+          'Byudjet yetmaydi',
+          'Bu tanlov uchun kamida ' +
+            money(Math.min(...options.filter((a) => a.s === best.s).map((a) => a.c))) +
+            ' kerak. So‘rovni o‘zgartiring.',
+        )
+      choose(pick.j)
+      basket[pick.k] = n
+      if (m) {
+        for (let k of [3, 2])
+          if (total() + Math.ceil(n / 2) * menu()[k][1] <= limit) basket[k] = Math.ceil(n / 2)
+      }
+      show(
+        '✦ ' + places[i][0],
+        '<p>' +
+          n +
+          ' kishi uchun ' +
+          (w.some((t) => v.has(t)) ? places[i][1].toLowerCase() + ' menyusini' : 'eng tejamkor variantni') +
+          ' tavsiya qilaman.</p>' +
+          summary() +
+          '<p>' +
+          n +
+          ' kishiga, har biriga ' +
+          money(total() / n) +
+          '</p><p><b>' +
+          money(total()) +
+          '</b>' +
+          (m ? ' · ' + money(limit - total()) + ' ortadi' : '') +
+          '</p><button class="go wide" onclick="visit()">3D zalni ko‘rish</button><button class=wide onclick="food()">Bron va taom</button><button class=wide onclick="food(true)">Uyga yetkazib berish</button><small>Demo tavsiyasi. Allergiyalar hisobga olinmaydi.</small>',
+      )
+    }
+    function summary() {
+      return menu()
+        .map((d, k) =>
+          basket[k]
+            ? '<div class=row>' + basket[k] + ' × ' + d[0] + '<b>' + money(basket[k] * d[1]) + '</b></div>'
+            : '',
+        )
+        .join('')
+    }
+    let delivery = false
+    function food(home = false) {
+      requestKey = crypto.randomUUID()
+      delivery = home
+      show(
+        places[i][0],
+        '<div class=row><button class="' +
+          (!home ? 'go' : '') +
+          '" onclick="food()">Bron va taom</button><button class="' +
+          (home ? 'go' : '') +
+          '" onclick="food(true)">Yetkazib berish</button></div><small>' +
+          (home
+            ? 'Taomni ko‘rsatilgan manzilga yetkazish uchun tanlang.'
+            : 'Kelish vaqtini belgilang. Taom tanlasangiz, oshxona uni kelishingizga tayyorlaydi.') +
+          '</small><div id=list></div><form onsubmit="event.preventDefault();submitOrder()">' +
+          (home
+            ? '<label>Namunaviy manzil<input id=addr required maxlength=70 value="Chilonzor, 5-uy"></label>'
+            : '<div class=row><label>Mehmonlar<input type=number min=1 max=8 required id=people value="' +
+              n +
+              '" onchange="n=+this.value"></label><label>Stol<select id=seat><option>1 · Deraza yonida</option><option>2 · Markazda</option><option>3 · Oilaviy</option></select></label></div><label>Tashrif vaqti (Toshkent)<input type=datetime-local required id=when></label>') +
+          '<p id=sum></p><button class="go wide" id=send>Demo buyurtma yuborish</button><small>Demo panellariga yuboriladi. Haqiqiy manzil kiritmang.</small></form>',
+      )
+      if (!home) {
+        seat.selectedIndex = chair
+        let d = new Date(Date.now() + 3600000)
+        when.value = new Date(+d + 18000000).toISOString().slice(0, 16)
+      }
+      draw()
+    }
+    function draw() {
+      list.innerHTML = menu()
+        .map(
+          (d, k) =>
+            '<div class=row><img class=dish alt="" src="dish' +
+            dishId(i, k) +
+            '.jpg"><div style="flex:1">' +
+            d[0] +
+            '<small>' +
+            money(d[1]) +
+            '</small></div><button onclick="basket[' +
+            k +
+            ']=Math.max(0,basket[' +
+            k +
+            ']-1);draw()">−</button>' +
+            basket[k] +
+            '<button onclick="basket[' +
+            k +
+            ']++;draw()">+</button></div>',
+        )
+        .join('')
+      sum.textContent = 'Jami ' + money(total())
+      send.disabled = delivery && !total()
+      send.textContent = delivery
+        ? 'Uyga yetkazib berish'
+        : total()
+          ? 'Stolni band qiling va kelishimga tayyorlang'
+          : 'Faqat stolni band qilish'
+    }
+    choose(5)
+  </script>
+  <script src="ai.js?v=2"></script>
+  <script src="feedback.js?v=1"></script>
+  <script src="promos.js?v=1"></script>
+  <script src="owner.js?v=3"></script>
+  <script>
+    prRender()
+  </script>
+  <script>
+    ogrid.innerHTML = ownerTasks
+      .map(
+        ([k, t, d]) =>
+          '<button onclick="owner(i,\'' + k + '\')"><b>' + t + '</b><span>' + d + '</span></button>',
+      )
+      .join('')
+  </script>
+  <script src="orders.js?v=10"></script>
+  <script src="three.js"></script>
+  <script src="hall.js?v=9"></script>
+</html>

@@ -7,6 +7,7 @@ Bu hujjat ustozlar va hakamlar loyihani tez tushunishi uchun yozilgan: qaysi fay
 | Papka | Nima | Qayerda ishlaydi |
 |---|---|---|
 | `mvp-claude/` | **Asosiy versiya.** Haqiqiy AI: AI ofitsiant, AI menejer, mijoz fikrlari, aksiyalar | Claude sahifasi (MVP havolasi README'da) |
+| `web/` | **Gemini versiyasi.** Xuddi shu sayt, AI so‘rovlari `web/api/ai.js` server funksiyasi orqali Google Gemini’ga boradi. Har kim uchun ishlaydi | Vercel |
 | `public/`, `app/`, `worker/` | Birinchi versiya (Next.js + Cloudflare D1). Tavsiya qoidalarga asoslangan | chatgpt.site |
 
 ## `mvp-claude/` fayllari
@@ -40,6 +41,12 @@ Ishonchlilik uchun qilingan qarorlar:
 - **Zaxira rejim.** AI ishlamasa (ruxsat yo'q, tarmoq xatosi, 30 soniyadan ortiq kutish), qoidaga asoslangan `recommend()` ishlaydi — sayt hech qachon to'xtab qolmaydi.
 - **Xavfsizlik.** AI va foydalanuvchi matnlari sahifaga faqat xavfsiz (escape qilingan) ko'rinishda qo'yiladi; API kalit kodda saqlanmaydi.
 - **Namunaviy ma'lumot ochiq belgilanadi.** Haqiqiy fikr yoki buyurtma 5 tadan kam bo'lsa, AI menejer namunaviy ma'lumot bilan ishlaydi va buni ekranda yozib qo'yadi.
+
+## Gemini versiyasi (`web/`)
+
+`web/api/ai.js` — Vercel server funksiyasi. Brauzer `/api/ai` ga so‘rov yuboradi, funksiya uni `GEMINI_API_KEY` kaliti bilan Gemini’ga uzatadi va javobni qaytaradi. Kalit kodda ham, brauzerda ham yo‘q. Bir IP’dan daqiqasiga 15 tadan ortiq so‘rov qabul qilinmaydi. Model nomi eskirsa, funksiya keyingi modelni sinaydi (`GEMINI_MODEL` orqali o‘zgartirish mumkin).
+
+Bu versiyada fikrlar, aksiyalar va buyurtmalar foydalanuvchi qurilmasida saqlanadi (umumiy baza keyingi bosqich).
 
 ## Ma'lumotlar
 
