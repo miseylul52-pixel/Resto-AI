@@ -45,8 +45,9 @@ Qoidalar:
 - Javob matni faqat lotin yozuvidagi o‘zbek tilida, 1–3 qisqa gap, samimiy. Jami summani matnda hisoblab yozma — uni sayt o‘zi hisoblaydi.
 - Faol aksiyalar va yangi taomlar ro‘yxati beriladi. Mos aksiya bo‘lsa, javobda qisqa eslat. Chegirmani savatga qo‘shma — u restoranda qo‘llanadi.
 - Allergiya haqida so‘ralsa, bu demo menyu ekanini va allergiyani restorandan aniqlash kerakligini ayt.
+- MUHIM: mijoz biror restorandan norozi bo‘lsa yoki shikoyat qilsa (uzoq kutish, sovuq taom, xizmat, narx, tozalik va h.k.), "complaint" maydonini to‘ldir: qaysi restoran, shikoyat turlari (faqat shu ro‘yxatdan: Uzoq kutish, Ofitsiant e’tiborsiz, Taom sovuq, Taom mazasi, Narx qimmat, Porsiya kichik, Tozalik, Shovqin, Joy tor, Avtoturargoh yo‘q, Yetkazish kechikdi, Bron chalkash), egaga yoziladigan 1–2 gapli xulosa va jiddiyligi (1 — kichik, 2 — o‘rta, 3 — jiddiy). Bunda "message"da mijozdan uzr so‘ra va shikoyati restoran egasiga yuborilganini ayt. Mijoz taom so‘ramagan bo‘lsa, savatni bo‘sh qoldir ([0,0,0,0]) va "restaurant"ga shikoyat qilingan restoranni yoz. Shikoyat bo‘lmasa "complaint": null.
 Javobni FAQAT shu JSON ko‘rinishida qaytar, boshqa hech narsa yozma:
-{"restaurant": 0-8, "basket": [asosiy1, asosiy2, salat, choy], "guests": 1-8, "budget_som": son yoki null, "message": "matn"}`
+{"restaurant": 0-8, "basket": [asosiy1, asosiy2, salat, choy], "guests": 1-8, "budget_som": son yoki null, "message": "matn", "complaint": null yoki {"restaurant": 0-8, "tags": ["..."], "summary": "egaga xulosa", "severity": 1-3}}`
 
 function aiParse(text) {
   const m = String(text || '').match(/\{[\s\S]*\}/)
@@ -63,6 +64,16 @@ function aiParse(text) {
   r.guests = ok(r.guests, 8) && r.guests > 0 ? r.guests : 2
   r.budget_som = Number.isFinite(r.budget_som) && r.budget_som > 0 ? r.budget_som : null
   r.message = typeof r.message === 'string' ? r.message.slice(0, 600) : ''
+  const c = r.complaint // shikoyat: faqat ruxsat etilgan qiymatlar qabul qilinadi
+  r.complaint =
+    c && typeof c === 'object' && typeof c.summary === 'string' && c.summary.trim()
+      ? {
+          restaurant: ok(c.restaurant, 8) ? c.restaurant : r.restaurant,
+          tags: (Array.isArray(c.tags) ? c.tags : []).filter((t) => fbTags.includes(t)).slice(0, 5),
+          summary: c.summary.trim().slice(0, 300),
+          severity: [1, 2, 3].includes(c.severity) ? c.severity : 2,
+        }
+      : null
   return r
 }
 
@@ -145,7 +156,12 @@ async function aiAsk(text, follow = false) {
     msgs.push({ role: 'assistant', content: JSON.stringify(r) })
     if (!follow) msgs[0].orig = text
     aiHist = msgs
-    aiView(r)
+    let note = ''
+    if (r.complaint) {
+      fbAddComplaint(r.complaint, text)
+      note = 'Shikoyatingiz ' + places[r.complaint.restaurant][0] + ' egasiga yuborildi'
+    }
+    aiView(r, note)
   } catch (e) {
     const why =
       e?.code === 'not_granted'

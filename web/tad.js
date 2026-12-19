@@ -15,6 +15,7 @@ function tadShow() {
 }
 
 function tadRender() {
+  tadBadge()
   if (location.hash !== '#tadbirkor') return
   const s = ownerStats(tadR),
     fb = fbStats(tadR)
@@ -24,6 +25,41 @@ function tadRender() {
   const promos = prActive().filter((x) => x.restaurant === tadR && !x.sample)
   const texts = fb.izohlar.slice(-4).reverse()
 
+  const sev = ['', 'kichik', 'o‘rta', 'jiddiy']
+  const inbox = fbAll()
+    .filter((x) => x.restaurant === tadR && x.source === 'ai')
+    .sort((a, b) => b.created - a.created)
+    .slice(0, 8)
+  tadNew.innerHTML = inbox.length
+    ? inbox
+        .map(
+          (x) =>
+            '<div class="cmp s' +
+            x.severity +
+            (x.status === 'new' ? ' new' : '') +
+            '"><div class=row><b>' +
+            (x.status === 'new' ? 'Yangi · ' : '') +
+            sev[x.severity] +
+            '</b><small>' +
+            h(
+              new Date(x.created).toLocaleString('uz-UZ', {
+                timeZone: 'Asia/Tashkent',
+                day: '2-digit',
+                month: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+              }),
+            ) +
+            '</small></div><p>' +
+            h(x.text) +
+            '</p>' +
+            (x.tags?.length ? '<small>' + x.tags.map(h).join(' · ') + '</small>' : '') +
+            (x.original ? '<small>Mijoz: “' + h(x.original) + '”</small>' : '') +
+            (x.status === 'new' ? '<button onclick="fbSeen(' + x.id + ')">Ko‘rildi</button>' : '') +
+            '</div>',
+        )
+        .join('')
+    : '<small>Hozircha yangi shikoyat yo‘q. Mijoz AI ofitsiantga norozilik bildirsa, shu yerga tushadi.</small>'
   tadKpi.innerHTML = [
     [s.buyurtmalar, 'buyurtma'],
     [money(s.tushum_som / 1000), 'tushum'],
@@ -62,7 +98,15 @@ function tadRender() {
     : '<small>Faol aksiya yo‘q.</small>'
 }
 
+function tadBadge() {
+  const c = fbAll().filter((x) => x.source === 'ai' && x.status === 'new').length
+  const el = document.getElementById('cbadge')
+  if (el) el.textContent = c ? ' · ' + c + ' shikoyat' : ''
+}
+
 function tadInit() {
+  setInterval(tadBadge, 3000)
+  tadBadge()
   tadSel.innerHTML = places.map((p, j) => '<option value="' + j + '">' + h(p[0]) + '</option>').join('')
   tadSel.onchange = () => {
     tadR = +tadSel.value

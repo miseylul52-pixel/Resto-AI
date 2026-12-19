@@ -182,3 +182,56 @@ function fbStats(r) {
       .map((x) => ({ baho: x.rating, izoh: String(x.text).slice(0, 200) })),
   }
 }
+
+// AI ofitsiant suhbatdan aniqlagan shikoyat: saqlanadi, kabinetda "Yangi shikoyatlar"da chiqadi
+// va (Gemini versiyasida) Telegram orqali restoran egasiga darhol yuboriladi.
+async function fbAddComplaint(c, original) {
+  const o = {
+    id: Date.now() * 100 + Math.floor(Math.random() * 100),
+    restaurant: c.restaurant,
+    rating: 4 - c.severity,
+    tags: c.tags,
+    text: c.summary,
+    original: String(original || '').slice(0, 300),
+    severity: c.severity,
+    source: 'ai',
+    status: 'new',
+    created: Date.now(),
+  }
+  await fbStore(o)
+  window.tadRender?.()
+  if (!window.claude)
+    fetch('/api/notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        restaurant: places[o.restaurant][0],
+        summary: o.text,
+        tags: o.tags,
+        severity: o.severity,
+        original: o.original,
+      }),
+    }).catch(() => {})
+}
+
+async function fbStore(o) {
+  if (fbOk) {
+    try {
+      await fbDb.doc('feedback/' + o.id).set(o)
+      fbList = fbList.filter((x) => x.id !== o.id).concat(o)
+      return
+    } catch {}
+  }
+  const a = fbLocal().filter((x) => x.id !== o.id)
+  a.push(o)
+  try {
+    localStorage.setItem(FBKEY, JSON.stringify(a.slice(-300)))
+  } catch {}
+}
+
+async function fbSeen(id) {
+  const o = fbAll().find((x) => x.id === id)
+  if (!o) return
+  await fbStore({ ...o, status: 'seen' })
+  window.tadRender?.()
+}

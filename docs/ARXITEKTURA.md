@@ -32,6 +32,8 @@ Mijoz matni ──► ai.js ──► Claude AI (menyu + aksiyalar + qoidalar) �
                                                                      │
                      sayt narxni o'zi hisoblaydi ◄── tekshiruv ◄─────┘
 
+Mijoz norozi ──► AI ofitsiant ──► shikoyat (tur, jiddiylik, xulosa) ──► Kabinet + Telegram
+
 Mijoz fikrlari + buyurtmalar ──► owner.js (statistika) ──► Claude AI ──► egaga tuzatish rejasi
 ```
 
@@ -46,6 +48,8 @@ Ishonchlilik uchun qilingan qarorlar:
 ## Gemini versiyasi (`web/`)
 
 `web/api/ai.js` — Vercel server funksiyasi. Brauzer `/api/ai` ga so‘rov yuboradi, funksiya uni `GEMINI_API_KEY` kaliti bilan Gemini’ga uzatadi va javobni qaytaradi. Kalit kodda ham, brauzerda ham yo‘q. Bir IP’dan daqiqasiga 15 tadan ortiq so‘rov qabul qilinmaydi. Model nomi eskirsa, funksiya keyingi modelni sinaydi (`GEMINI_MODEL` orqali o‘zgartirish mumkin).
+
+`web/api/notify.js` — AI aniqlagan shikoyatni restoran egasiga Telegram orqali yuboradi (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`). Xabar oddiy matn sifatida yuboriladi, mijoz yozgan belgilar uni buzolmaydi.
 
 Bu versiyada fikrlar, aksiyalar va buyurtmalar foydalanuvchi qurilmasida saqlanadi (umumiy baza keyingi bosqich).
 

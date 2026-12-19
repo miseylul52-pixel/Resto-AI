@@ -270,7 +270,7 @@
     <nav class="roles">
       <button id="mMijoz" onclick="location.hash = 'mijoz'">Mijoz</button
       ><button id="mTad" onclick="location.hash = 'tadbirkor'">
-        Tadbirkor kabineti <span id="badge"></span></button
+        Tadbirkor kabineti <span id="badge"></span><span id="cbadge"></span></button
       ><button id="mOrders" onclick="panel(0)">Buyurtmalarim</button>
     </nav>
   </header>
@@ -527,6 +527,37 @@
       font-size: 12px;
       color: #62756e;
     }
+    .cmp {
+      border-left: 4px solid #d8cfbd;
+      background: #faf7ef;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 8px 0;
+    }
+    .cmp p {
+      margin: 4px 0;
+    }
+    .cmp small {
+      display: block;
+      margin-top: 2px;
+    }
+    .cmp.s3 {
+      border-color: #b3261e;
+    }
+    .cmp.s2 {
+      border-color: #ae512b;
+    }
+    .cmp.s1 {
+      border-color: #c9a227;
+    }
+    .cmp.new {
+      background: #fff3ec;
+    }
+    .cmp button {
+      margin-top: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+    }
     @media (max-width: 730px) {
       .tkpi,
       .tgrid {
@@ -546,6 +577,11 @@
     <div class="tbar">
       <select id="tadSel" aria-label="Restoran"></select>
       <button class="go" onclick="owner(tadR, 'muammolar')">AI xulosasi →</button>
+    </div>
+    <div class="tcard" style="margin-top: 12px">
+      <h3>Yangi shikoyatlar</h3>
+      <small>Mijoz AI ofitsiantga norozilik bildirsa, AI uni yozib, shu yerga yuboradi.</small>
+      <div id="tadNew"></div>
     </div>
     <div class="tkpi" id="tadKpi"></div>
     <small id="tadNote"></small>
@@ -919,14 +955,14 @@
     }
     choose(5)
   </script>
-  <script src="ai.js?v=6"></script>
-  <script src="feedback.js?v=6"></script>
+  <script src="ai.js?v=7"></script>
+  <script src="feedback.js?v=7"></script>
   <script src="promos.js?v=6"></script>
   <script src="owner.js?v=6"></script>
   <script>
     prRender()
   </script>
-  <script src="tad.js?v=1"></script>
+  <script src="tad.js?v=7"></script>
   <script src="orders.js?v=6"></script>
   <script src="three.js"></script>
   <script src="hall.js?v=9"></script>
