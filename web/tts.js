@@ -63,3 +63,20 @@ function ttsStop() {
     window.speechSynthesis?.cancel()
   } catch {}
 }
+
+// Tayyor salom ovozi (salom.mp3, o'zbekcha erkak ovozi). Fayl bo'lmasa — oddiy ovozga o'tamiz.
+function ttsGreet(fallbackText) {
+  ttsAudio.onerror = null
+  try {
+    ttsAudio.pause()
+    window.speechSynthesis?.cancel()
+    ttsAudio.onerror = () => {
+      ttsAudio.onerror = null
+      ttsSay(fallbackText)
+    }
+    ttsAudio.src = 'salom.mp3'
+    ttsAudio.play().catch(() => {})
+  } catch {
+    ttsSay(fallbackText)
+  }
+}

@@ -33,7 +33,6 @@ function waiterGreeting() {
 }
 function visit(photo = false) {
   window.ttsUnlock?.() // tugma bosilgan zahoti ovozga ruxsat olamiz
-  window.ttsFetch?.(waiterGreeting()).catch(() => {}) // ofitsiant yurib kelguncha ovoz tayyorlanadi
   let preload = new Image()
   preload.src = 'host' + i + '.jpg'
   box.close()
@@ -1018,7 +1017,9 @@ function visit(photo = false) {
     request.value = n + ' kishiga ' + n * 140 + ' ming, ' + dish[0]
     request.onfocus = () => request.select()
     voice.onclick = () => speak(msg)
-    speak(msg) // ofitsiant kelib, salom beradi
+    // ofitsiant kelib, salom beradi: bo'sh savatda tayyor ovoz, aks holda matnni o'qiydi
+    if (window.ttsGreet && !basket.some(Boolean)) ttsGreet(msg)
+    else speak(msg)
     accept.onclick = () => {
       if (!count) basket[0] = n
       exit()
