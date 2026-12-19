@@ -1,7 +1,14 @@
 // Vercel serverless funksiyasi: brauzerdan kelgan so'rovni Google Gemini'ga yuboradi.
 // API kalit faqat serverda — Vercel sozlamalaridagi GEMINI_API_KEY o'zgaruvchisida saqlanadi.
 
-const MODELS = [process.env.GEMINI_MODEL, 'gemini-flash-latest', 'gemini-2.5-flash'].filter(Boolean)
+// Model band yoki eskirgan bo'lsa, ro'yxatdagi keyingisi sinaladi
+const MODELS = [
+  process.env.GEMINI_MODEL,
+  'gemini-flash-latest',
+  'gemini-2.5-flash',
+  'gemini-flash-lite-latest',
+  'gemini-2.5-flash-lite',
+].filter(Boolean)
 const LIMIT_PER_MIN = 15
 export const config = { maxDuration: 60 } // Vercel: javobni 60 soniyagacha kutish
 const hits = new Map() // oddiy cheklov: bir IP dan daqiqasiga 15 ta so'rov
@@ -40,6 +47,7 @@ export default async function handler(req, res) {
   const contents = toContents(req.body?.input)
   if (!contents) return res.status(400).json({ code: 'bad_input', message: 'So‘rov noto‘g‘ri' })
 
+  let busy = false
   for (const model of MODELS) {
     // Tezlik uchun "o'ylash" bosqichini o'chiramiz; model buni qo'llamasa, sozlamasiz qayta so'raymiz
     for (const fast of [true, false]) {
@@ -57,6 +65,10 @@ export default async function handler(req, res) {
         if (r.status === 404) break // model nomi eskirgan — keyingi modelga o'tamiz
         const data = await r.json()
         if (r.status === 400 && fast) continue // "o'ylash" sozlamasi qabul qilinmadi
+        if (r.status === 503 || r.status === 500) {
+          busy = true // model band — keyingi modelga o'tamiz
+          break
+        }
         if (r.status === 429)
           return res.status(429).json({ code: 'rate_limited', message: 'Gemini limiti tugadi' })
         if (!r.ok)
@@ -72,5 +84,9 @@ export default async function handler(req, res) {
       }
     }
   }
+  if (busy)
+    return res
+      .status(503)
+      .json({ code: 'busy', message: 'Gemini serverlari hozir band, birozdan so‘ng qayta urinib ko‘ring' })
   return res.status(502).json({ code: 'no_model', message: 'Mos Gemini modeli topilmadi' })
 }
