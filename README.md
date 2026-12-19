@@ -19,7 +19,7 @@ Restoran egasi mijozlarga nima yoqmayotganini (uzoq kutish, xizmat, narx, shovqi
 
 ## 🌐 MVP
 - Claude versiyasi (haqiqiy AI): https://claude.ai/artifact/KkXRU5LbY87uCiNXgVoUEm
-- Gemini versiyasi (hamma uchun ochiq, Vercel): `web/` papkasi — joylash yo‘riqnomasi pastda
+- **Asosiy MVP (Gemini AI, hamma uchun ochiq):** https://resto-ai-web.vercel.app
 - Birinchi versiya: https://resto-ai-qiziltepa.swoonyraspberry32.chatgpt.site
 
 ## 🛠 Texnologiyalar
