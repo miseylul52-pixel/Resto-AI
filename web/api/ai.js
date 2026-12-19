@@ -3,6 +3,7 @@
 
 const MODELS = [process.env.GEMINI_MODEL, 'gemini-flash-latest', 'gemini-2.5-flash'].filter(Boolean)
 const LIMIT_PER_MIN = 15
+export const config = { maxDuration: 60 } // Vercel: javobni 60 soniyagacha kutish
 const hits = new Map() // oddiy cheklov: bir IP dan daqiqasiga 15 ta so'rov
 
 function tooMany(ip) {
@@ -40,25 +41,35 @@ export default async function handler(req, res) {
   if (!contents) return res.status(400).json({ code: 'bad_input', message: 'So‘rov noto‘g‘ri' })
 
   for (const model of MODELS) {
-    try {
-      const r = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-          body: JSON.stringify({ contents, generationConfig: { temperature: 0.6, maxOutputTokens: 1200 } }),
-        },
-      )
-      if (r.status === 404) continue // model nomi eskirgan bo'lsa — keyingisini sinaymiz
-      const data = await r.json()
-      if (r.status === 429)
-        return res.status(429).json({ code: 'rate_limited', message: 'Gemini limiti tugadi' })
-      if (!r.ok)
-        return res.status(502).json({ code: 'upstream', message: data?.error?.message || 'Gemini xatosi' })
-      const text = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('')
-      return res.status(200).json({ text, model })
-    } catch {
-      return res.status(502).json({ code: 'network', message: 'Gemini bilan aloqa yo‘q' })
+    // Tezlik uchun "o'ylash" bosqichini o'chiramiz; model buni qo'llamasa, sozlamasiz qayta so'raymiz
+    for (const fast of [true, false]) {
+      try {
+        const generationConfig = { temperature: 0.6, maxOutputTokens: 1500 }
+        if (fast) generationConfig.thinkingConfig = { thinkingBudget: 0 }
+        const r = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+            body: JSON.stringify({ contents, generationConfig }),
+          },
+        )
+        if (r.status === 404) break // model nomi eskirgan — keyingi modelga o'tamiz
+        const data = await r.json()
+        if (r.status === 400 && fast) continue // "o'ylash" sozlamasi qabul qilinmadi
+        if (r.status === 429)
+          return res.status(429).json({ code: 'rate_limited', message: 'Gemini limiti tugadi' })
+        if (!r.ok)
+          return res.status(502).json({ code: 'upstream', message: data?.error?.message || 'Gemini xatosi' })
+        const text = (data.candidates?.[0]?.content?.parts || [])
+          .filter((p) => !p.thought)
+          .map((p) => p.text || '')
+          .join('')
+        if (!text) return res.status(502).json({ code: 'empty', message: 'Gemini bo‘sh javob qaytardi' })
+        return res.status(200).json({ text, model })
+      } catch {
+        return res.status(502).json({ code: 'network', message: 'Gemini bilan aloqa yo‘q' })
+      }
     }
   }
   return res.status(502).json({ code: 'no_model', message: 'Mos Gemini modeli topilmadi' })

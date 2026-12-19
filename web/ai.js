@@ -146,7 +146,7 @@ async function aiAsk(text, follow = false) {
   aiBusy = true
   show(follow ? '✦ ' + places[i][0] : 'AI ofitsiant', '<p>AI o‘ylayapti…</p><small>“' + h(text) + '”</small>')
   aiCtl = new AbortController()
-  const timer = setTimeout(() => aiCtl.abort(), 30000)
+  const timer = setTimeout(() => aiCtl.abort(), 50000)
   try {
     const res = await ai(msgs, { modelTier: 'default', cache: false, signal: aiCtl.signal })
     const r = aiParse(res.text)
