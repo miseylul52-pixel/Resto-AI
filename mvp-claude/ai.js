@@ -102,7 +102,7 @@ function aiView(r, note) {
           (left != null ? ' · ' + (left >= 0 ? money(left) + ' ortadi' : money(-left) + ' yetmaydi') : '') +
           '</p>'
         : '') +
-      '<form class=row onsubmit="event.preventDefault();aiAsk(fq.value,true)"><input id=fq aria-label="Keyingi so‘rov" placeholder="Masalan, shirinlik ham bo‘lsin" style="flex:1"><button class=go>Yuborish</button></form>' +
+      '<form class=row onsubmit="event.preventDefault();aiAsk(fq.value,true)"><input id=fq aria-label="Keyingi so‘rov" placeholder="Taom so‘rang yoki noroziligingizni yozing" style="flex:1"><button class=go>Yuborish</button></form>' +
       '<div class=row style="justify-content:flex-start;flex-wrap:wrap">' +
       ['Arzonroq', 'Salatsiz', 'Choysiz', 'Boshqa restoran']
         .map((c) => '<button type=button onclick="aiAsk(\'' + c + '\',true)">' + c + '</button>')

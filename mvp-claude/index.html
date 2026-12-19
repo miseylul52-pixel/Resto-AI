@@ -266,12 +266,12 @@
   </style>
   <link rel="stylesheet" href="dining.css?v=9" />
   <header>
-    <strong>Resto <em>AI</em></strong>
+    <strong id="logo" onclick="location.hash = 'mijoz'" style="cursor: pointer">Resto <em>AI</em></strong>
     <nav class="roles">
-      <button id="mMijoz" onclick="location.hash = 'mijoz'">Mijoz</button
+      <button id="mOrders" onclick="panel(0)">Buyurtmalarim</button
       ><button id="mTad" onclick="location.hash = 'tadbirkor'">
-        Tadbirkor kabineti <span id="badge"></span><span id="cbadge"></span></button
-      ><button id="mOrders" onclick="panel(0)">Buyurtmalarim</button>
+        Tadbirkor <span id="badge"></span><span id="cbadge"></span></button
+      ><button onclick="panel(2)">Oshxona</button><button onclick="panel(3)">Admin</button>
     </nav>
   </header>
   <main id="vMijoz">
@@ -325,8 +325,6 @@
         width: 100%;
       }
     </style>
-    <h2>Aksiyalar va yangi taomlar</h2>
-    <div class="pgrid" id="promos"></div>
     <style>
       .owners {
         margin: 26px 0 6px;
@@ -457,6 +455,8 @@
     />
     <p id="nores" hidden>Hech narsa topilmadi. Boshqa taomni yozing.</p>
     <div class="grid" id="cards"></div>
+    <h2>Aksiyalar va yangi taomlar</h2>
+    <div class="pgrid" id="promos"></div>
   </main>
   <style>
     #vTad h1 {
@@ -569,6 +569,7 @@
     }
   </style>
   <main id="vTad" hidden>
+    <button onclick="location.hash = 'mijoz'" style="margin-top: 4px">← Restoranlar</button>
     <h1>Tadbirkor kabineti</h1>
     <small
       >Restoraningiz natijalari: buyurtmalar, tushum va mijozlar nimadan norozi. AI menejer ularni tahlil
@@ -748,7 +749,7 @@
         p[1].toUpperCase() +
         '</div><h1>' +
         p[0] +
-        '</h1><div class=row><button class=go onclick="visit()">3D zalga kirish</button><button onclick="gallery()">Suratlar</button><button onclick="food()">Menyu</button><button onclick="fbOpen(i)">Fikr bildirish</button></div></div>'
+        '</h1><div class=row><button class=go onclick="visit()">3D zalga kirish</button><button onclick="gallery()">Suratlar</button><button onclick="food()">Menyu</button></div></div>'
       cards.innerHTML = places
         .map(
           (p, k) =>

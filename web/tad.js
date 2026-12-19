@@ -7,9 +7,7 @@ function tadShow() {
   const owner = location.hash === '#tadbirkor'
   document.getElementById('vMijoz').hidden = owner
   document.getElementById('vTad').hidden = !owner
-  document.getElementById('mMijoz').className = owner ? '' : 'go'
   document.getElementById('mTad').className = owner ? 'go' : ''
-  document.getElementById('mOrders').hidden = owner
   if (owner) tadRender()
   scrollTo(0, 0)
 }
@@ -101,7 +99,7 @@ function tadRender() {
 function tadBadge() {
   const c = fbAll().filter((x) => x.source === 'ai' && x.status === 'new').length
   const el = document.getElementById('cbadge')
-  if (el) el.textContent = c ? ' · ' + c + ' shikoyat' : ''
+  if (el) el.textContent = c ? ' · ' + c + ' ⚠' : ''
 }
 
 function tadInit() {
