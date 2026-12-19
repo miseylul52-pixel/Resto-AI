@@ -529,6 +529,19 @@
       font-size: 12px;
       color: #62756e;
     }
+    pre.rep {
+      white-space: pre-wrap;
+      font: 15px/1.5 system-ui;
+      background: #faf7ef;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0 0;
+    }
+    details summary {
+      cursor: pointer;
+      padding: 6px 0;
+      color: #62756e;
+    }
     .cmp {
       border-left: 4px solid #d8cfbd;
       background: #faf7ef;
@@ -585,6 +598,22 @@
       <h3>Yangi shikoyatlar</h3>
       <small>Mijoz AI ofitsiantga norozilik bildirsa, AI uni yozib, shu yerga va Telegramga yuboradi.</small>
       <div id="tadNew"></div>
+    </div>
+    <div class="tcard" style="margin-top: 12px">
+      <h3>Kechki AI hisobot</h3>
+      <small
+        >Har kuni kechqurun AI kunlik xulosa yozadi: bugungi savdo, mijozlar noroziligi, ertaga nima qilish
+        kerak va ertangi tayyorlov. Hisobot ham Telegramga, ham shu yerga keladi.</small
+      >
+      <div class="row" style="flex-wrap: wrap; justify-content: flex-start; margin-top: 10px">
+        <button class="go" id="repBtn" onclick="repSend(tadR)">Hisobotni hozir tayyorlash</button>
+        <label style="flex: none; display: flex; gap: 8px; align-items: center"
+          ><input type="checkbox" id="repAuto" style="width: 22px; height: 22px" /> Har kuni 21:00 da
+          avtomatik</label
+        >
+      </div>
+      <pre id="repOut" class="rep"></pre>
+      <div id="repOld"></div>
     </div>
     <div class="tkpi" id="tadKpi"></div>
     <small id="tadNote"></small>
@@ -965,12 +994,14 @@
   <script>
     prRender()
   </script>
-  <script src="tad.js?v=7"></script>
+  <script src="tad.js?v=8"></script>
+  <script src="report.js?v=1"></script>
   <script src="orders.js?v=6"></script>
   <script src="three.js"></script>
   <script src="tts.js?v=3"></script>
   <script src="hall.js?v=12"></script>
   <script>
     tadInit()
+    repInit()
   </script>
 </html>

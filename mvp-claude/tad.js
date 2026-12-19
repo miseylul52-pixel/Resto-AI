@@ -109,6 +109,7 @@ function tadInit() {
   tadSel.onchange = () => {
     tadR = +tadSel.value
     tadRender()
+    window.repRender?.()
   }
   tadAi.innerHTML = ownerTasks
     .map(
