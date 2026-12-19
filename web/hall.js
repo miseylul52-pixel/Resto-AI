@@ -17,7 +17,23 @@ css.textContent = `
 @media(max-width:520px){#hall button{padding:10px;font-size:13px}#hall nav b{font-size:17px}}
 `
 document.head.append(css)
+// Ofitsiantning salomi — 3D zalga kirganda ovoz chiqarib aytiladi
+function waiterGreeting() {
+  const dish = menu()[0],
+    count = basket.reduce((a, b) => a + b, 0)
+  return count
+    ? 'Assalomu alaykum! Savatingiz tayyor. Buyurtmani ko‘rib chiqamizmi?'
+    : 'Assalomu alaykum! ' +
+        places[i][0] +
+        'ga xush kelibsiz! Bugun sizga ' +
+        dish[0] +
+        'ni tavsiya qilaman. Bir porsiyasi ' +
+        money(dish[1]) +
+        '.'
+}
 function visit(photo = false) {
+  window.ttsUnlock?.() // tugma bosilgan zahoti ovozga ruxsat olamiz
+  window.ttsFetch?.(waiterGreeting()).catch(() => {}) // ofitsiant yurib kelguncha ovoz tayyorlanadi
   let preload = new Image()
   preload.src = 'host' + i + '.jpg'
   box.close()
@@ -966,6 +982,7 @@ function visit(photo = false) {
     ui.innerHTML = '<p>Stolga yaqinlashyapsiz…</p>'
   }
   function speak(t) {
+    if (window.ttsSay) return ttsSay(t)
     if (window.speechSynthesis) {
       speechSynthesis.cancel()
       let u = new SpeechSynthesisUtterance(t)
@@ -979,9 +996,7 @@ function visit(photo = false) {
 
     let dish = menu()[0],
       count = basket.reduce((a, b) => a + b, 0)
-    let msg = count
-      ? 'Savatingiz tayyor. Buyurtmani ko‘rib chiqamizmi?'
-      : 'Xush kelibsiz! ' + dish[0] + 'ni tavsiya qilaman. Bir porsiya ' + money(dish[1]) + '.'
+    let msg = waiterGreeting()
     ui.innerHTML =
       '<article><div class=portrait><img alt="Ofitsiant" src="host' +
       i +
@@ -1003,6 +1018,7 @@ function visit(photo = false) {
     request.value = n + ' kishiga ' + n * 140 + ' ming, ' + dish[0]
     request.onfocus = () => request.select()
     voice.onclick = () => speak(msg)
+    speak(msg) // ofitsiant kelib, salom beradi
     accept.onclick = () => {
       if (!count) basket[0] = n
       exit()
@@ -1061,6 +1077,7 @@ function visit(photo = false) {
     }
   }
   function exit() {
+    window.ttsStop?.()
     if (closed) return
     closed = true
     cancelAnimationFrame(frame)

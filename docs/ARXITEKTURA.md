@@ -20,6 +20,7 @@ Bu hujjat ustozlar va hakamlar loyihani tez tushunishi uchun yozilgan: qaysi fay
 | `feedback.js` | **Mijoz fikrlari.** Baho (1–5), shikoyat turlari va izohni saqlaydi; har bir restoran bo'yicha shikoyatlar statistikasini hisoblaydi |
 | `promos.js` | **Aksiyalar va yangi taomlar.** Egasi e'lon qiladi (matnni AI yozib berishi mumkin), mijozlar bosh sahifada ko'radi, AI ofitsiant tavsiyada eslatadi |
 | `tad.js` | **Ikki ko‘rinish.** Mijoz sahifasi (restoranlar, AI ofitsiant, aksiyalar) va Tadbirkor kabineti (`#tadbirkor`: buyurtmalar, tushum, o‘rtacha baho, shikoyatlar diagrammasi, AI menejer) |
+| `tts.js` | **Ofitsiant ovozi.** 3D zalda ofitsiant kelganda salom beradi va taom tavsiya qiladi. Gemini versiyasida ovoz `web/api/tts.js` (Gemini TTS) orqali yaratiladi, ishlamasa telefonning o‘z ovozi ishlatiladi |
 | `orders.js` | Bron va yetkazib berish buyurtmalari; Mijoz, Tadbirkor, Oshxona, Admin panellari va buyurtma holatlari |
 | `gallery.js`, `hall.js`, `three.js` | Restoran suratlari, 3D virtual zal (Three.js) va stol tanlash |
 | `dining.css` | Dizayn uslublari |
