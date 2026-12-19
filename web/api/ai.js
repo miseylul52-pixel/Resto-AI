@@ -60,6 +60,7 @@ export default async function handler(req, res) {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
             body: JSON.stringify({ contents, generationConfig }),
+            signal: AbortSignal.timeout(14_000), // sekin model — keyingisiga o'tamiz
           },
         )
         if (r.status === 404) break // model nomi eskirgan — keyingi modelga o'tamiz
@@ -79,7 +80,11 @@ export default async function handler(req, res) {
           .join('')
         if (!text) return res.status(502).json({ code: 'empty', message: 'Gemini bo‘sh javob qaytardi' })
         return res.status(200).json({ text, model })
-      } catch {
+      } catch (e) {
+        if (e?.name === 'TimeoutError') {
+          busy = true
+          break
+        }
         return res.status(502).json({ code: 'network', message: 'Gemini bilan aloqa yo‘q' })
       }
     }
