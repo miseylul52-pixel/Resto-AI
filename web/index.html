@@ -542,6 +542,14 @@
       padding: 6px 0;
       color: #62756e;
     }
+    .obars .me span,
+    .obars .me b {
+      color: #124d3e;
+      font-weight: 700;
+    }
+    .obars .me i {
+      background: #124d3e;
+    }
     .cmp {
       border-left: 4px solid #d8cfbd;
       background: #faf7ef;
@@ -627,6 +635,15 @@
       <div class="tcard">
         <h3>AI menejer</h3>
         <div id="tadAi"></div>
+      </div>
+      <div class="tcard">
+        <h3>Boshqa restoranlar bilan solishtirish</h3>
+        <small
+          >O‘rtacha baho bo‘yicha reyting. AI boshqalarda nima yaxshi ishlayotganini va sizga nimani o‘rganish
+          kerakligini aytadi.</small
+        >
+        <div id="tadBench"></div>
+        <button class="go wide" onclick="owner(tadR, 'raqobat')">Boshqalarda nima zo‘r? AI tahlili →</button>
       </div>
       <div class="tcard">
         <h3>Taomlar sotuvi</h3>
@@ -990,11 +1007,11 @@
   <script src="ai.js?v=8"></script>
   <script src="feedback.js?v=7"></script>
   <script src="promos.js?v=6"></script>
-  <script src="owner.js?v=6"></script>
+  <script src="owner.js?v=8"></script>
   <script>
     prRender()
   </script>
-  <script src="tad.js?v=8"></script>
+  <script src="tad.js?v=9"></script>
   <script src="report.js?v=1"></script>
   <script src="orders.js?v=6"></script>
   <script src="three.js"></script>

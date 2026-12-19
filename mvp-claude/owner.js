@@ -1,6 +1,11 @@
 // Resto AI — restoran egasi uchun AI menejer (Claude AI). Buyurtmalar bazasidagi raqamlar asosida ishlaydi.
 const ownerTasks = [
   ['muammolar', 'Mijozga nima noqulay', 'Mijoz fikrlaridan asosiy muammolar va ularni tuzatish rejasi'],
+  [
+    'raqobat',
+    'Boshqalarda nima zo‘r',
+    'Boshqa restoranlar bilan solishtirish: kim nimani yaxshi qilyapti, sizga nimani o‘rganish kerak',
+  ],
   ['elon', 'Aksiya e’lon qilish', 'Yangi aksiya yoki taomni mijozlarga ko‘rsatish — bosh sahifada chiqadi'],
   ['tahlil', 'Savdo tahlili', 'Buyurtmalar, tushum, eng ko‘p sotilgan taom va 3 ta aniq tavsiya'],
   ['prognoz', 'Ertangi talab', 'Nechta porsiya tayyorlash kerak — isrofni kamaytirish'],
@@ -70,6 +75,8 @@ function ownerStats(r) {
 }
 
 const ownerPrompts = {
+  raqobat:
+    'Bu restoranni "boshqa_restoranlar" bilan solishtir. **Siz qayerdasiz** — o‘rtacha baho, shikoyatlar va o‘rtacha chek bo‘yicha o‘rni (masalan, 9 tadan 5-o‘rin). **Boshqalarda nima zo‘r ketyapti** — 2–3 restoran: ular nimada yaxshiroq (raqamlar bilan: baho yuqori, kam shikoyat, ko‘p sotilgan taom, faol aksiya) va buning ehtimoliy sababi. **Sizga nimani o‘rganish kerak** — 3 ta aniq qadam, boshqalar tajribasidan. **Sizning ustunligingiz** — 1 qator. Restoranlar oshxona turi har xil — bevosita taomni emas, usulni (xizmat tezligi, aksiya, kombo) ko‘chirishni tavsiya qil.',
   muammolar:
     'Mijoz fikrlarini (fikrlar bo‘limi) tahlil qil. **Asosiy muammolar** sarlavhasi ostida eng muhim 3–4 muammoni muhimlik tartibida yoz: har biri uchun nechta mijoz aytgani, 1 ta qisqa misol izoh va aniq yechim (kim, nima qiladi, qachongacha). Keyin **Bu hafta tezkor yutuq** — 1 ta eng oson va tez natija beradigan qadam. Oxirida **Natijani qanday o‘lchash** — 1–2 qator (masalan, o‘rtacha baho, kutish vaqti). Mijozlarni ayblama.',
   tahlil:
@@ -148,6 +155,7 @@ async function ownerRun() {
   if (ownerBusy) return
   const s = ownerStats(ownerR)
   s.mijoz_fikrlari = fbStats(ownerR)
+  if (ownerTask === 'raqobat') s.boshqa_restoranlar = benchAll().filter((x) => x.id !== ownerR)
   const fb = s.mijoz_fikrlari,
     input = document.getElementById('ownIn')?.value.trim() || ''
   const out = document.getElementById('ownOut'),
@@ -157,48 +165,53 @@ async function ownerRun() {
     return
   }
   const isFb = ownerTask === 'muammolar'
+  const isBench = ownerTask === 'raqobat'
   const head =
     '<small>' +
-    (isFb
-      ? fb.namunaviy
-        ? 'Namunaviy mijoz fikrlari asosida (haqiqiy fikrlar hali kam)'
-        : fb.fikrlar_soni + ' ta haqiqiy mijoz fikri asosida'
-      : s.namunaviy_malumot
-        ? 'Namunaviy haftalik ma’lumot asosida (haqiqiy buyurtmalar hali kam)'
-        : s.buyurtmalar + ' ta haqiqiy buyurtma asosida') +
+    (isBench
+      ? '9 ta restoran solishtirilmoqda · raqamlar qisman namunaviy'
+      : isFb
+        ? fb.namunaviy
+          ? 'Namunaviy mijoz fikrlari asosida (haqiqiy fikrlar hali kam)'
+          : fb.fikrlar_soni + ' ta haqiqiy mijoz fikri asosida'
+        : s.namunaviy_malumot
+          ? 'Namunaviy haftalik ma’lumot asosida (haqiqiy buyurtmalar hali kam)'
+          : s.buyurtmalar + ' ta haqiqiy buyurtma asosida') +
     '</small>'
   const top = Object.entries(fb.shikoyat_turlari),
     mx = top[0]?.[1] || 1
-  const facts = isFb
-    ? '<div class=ofacts><div><b>' +
-      fb.fikrlar_soni +
-      '</b>fikr</div><div><b>' +
-      fb.ortacha_baho +
-      ' / 5</b>o‘rtacha baho</div><div><b>' +
-      fb.past_baholar_1_3 +
-      '</b>past baho</div></div>' +
-      '<div class=obars>' +
-      top
-        .slice(0, 6)
-        .map(
-          ([t, c]) =>
-            '<div><span>' +
-            h(t) +
-            '</span><i style="width:' +
-            Math.round((c / mx) * 100) +
-            '%"></i><b>' +
-            c +
-            '</b></div>',
-        )
-        .join('') +
-      '</div>'
-    : '<div class=ofacts><div><b>' +
-      s.buyurtmalar +
-      '</b>buyurtma</div><div><b>' +
-      money(s.tushum_som / 1000) +
-      '</b>tushum</div><div><b>' +
-      money(s.ortacha_chek_som / 1000) +
-      '</b>o‘rtacha chek</div></div>'
+  const facts = isBench
+    ? benchBars(ownerR)
+    : isFb
+      ? '<div class=ofacts><div><b>' +
+        fb.fikrlar_soni +
+        '</b>fikr</div><div><b>' +
+        fb.ortacha_baho +
+        ' / 5</b>o‘rtacha baho</div><div><b>' +
+        fb.past_baholar_1_3 +
+        '</b>past baho</div></div>' +
+        '<div class=obars>' +
+        top
+          .slice(0, 6)
+          .map(
+            ([t, c]) =>
+              '<div><span>' +
+              h(t) +
+              '</span><i style="width:' +
+              Math.round((c / mx) * 100) +
+              '%"></i><b>' +
+              c +
+              '</b></div>',
+          )
+          .join('') +
+        '</div>'
+      : '<div class=ofacts><div><b>' +
+        s.buyurtmalar +
+        '</b>buyurtma</div><div><b>' +
+        money(s.tushum_som / 1000) +
+        '</b>tushum</div><div><b>' +
+        money(s.ortacha_chek_som / 1000) +
+        '</b>o‘rtacha chek</div></div>'
   if (!ai) {
     out.innerHTML =
       head + facts + '<p>AI faqat Claude’ga kirgan holda ishlaydi. Yuqorida asosiy raqamlar.</p>'
@@ -248,4 +261,63 @@ async function ownerRun() {
     ownerBusy = false
     if (btn.isConnected) btn.disabled = false
   }
+}
+
+// Barcha restoranlar bo'yicha qisqa ko'rsatkichlar — solishtirish uchun
+function benchAll() {
+  return places.map((p, j) => {
+    const st = ownerStats(j),
+      fb = fbStats(j)
+    const top = Object.entries(fb.shikoyat_turlari).sort((a, b) => b[1] - a[1])[0]
+    const best = st.taomlar.slice(0, 2).sort((a, b) => b.sotildi_porsiya - a.sotildi_porsiya)[0]
+    return {
+      id: j,
+      restoran: p[0],
+      turi: p[1],
+      ortacha_baho: fb.ortacha_baho,
+      past_baho_ulushi_foiz: fb.fikrlar_soni ? Math.round((fb.past_baholar_1_3 / fb.fikrlar_soni) * 100) : 0,
+      eng_kop_shikoyat: top ? top[0] : null,
+      ortacha_chek_som: st.ortacha_chek_som,
+      eng_kop_sotilgan: best?.nomi,
+      yetkazib_berish_ulushi_foiz: st.buyurtmalar
+        ? Math.round((st.yetkazib_berish / st.buyurtmalar) * 100)
+        : 0,
+      faol_aksiyalar: prActive()
+        .filter((x) => x.restaurant === j)
+        .map((x) => x.title),
+    }
+  })
+}
+
+// O'rtacha baho bo'yicha reyting chizig'i (tanlangan restoran ajratib ko'rsatiladi)
+function benchBars(r) {
+  const all = benchAll().sort((a, b) => b.ortacha_baho - a.ortacha_baho)
+  const rank = all.findIndex((x) => x.id === r) + 1
+  return (
+    '<div class=ofacts><div><b>' +
+    rank +
+    ' / ' +
+    all.length +
+    '</b>reytingdagi o‘rni</div><div><b>' +
+    h(all[0].restoran) +
+    '</b>eng yuqori baho</div><div><b>' +
+    (all.find((x) => x.id === r)?.ortacha_baho ?? 0) +
+    ' / 5</b>sizning bahoingiz</div></div>' +
+    '<div class=obars>' +
+    all
+      .map(
+        (x) =>
+          '<div' +
+          (x.id === r ? ' class=me' : '') +
+          '><span>' +
+          h(x.restoran) +
+          '</span><i style="width:' +
+          Math.round((x.ortacha_baho / 5) * 100) +
+          '%"></i><b>' +
+          x.ortacha_baho +
+          '</b></div>',
+      )
+      .join('') +
+    '</div>'
+  )
 }

@@ -58,6 +58,8 @@ function tadRender() {
         )
         .join('')
     : '<small>Hozircha yangi shikoyat yo‘q. Mijoz AI ofitsiantga norozilik bildirsa, shu yerga tushadi.</small>'
+  const bench = document.getElementById('tadBench')
+  if (bench) bench.innerHTML = benchBars(tadR)
   tadKpi.innerHTML = [
     [s.buyurtmalar, 'buyurtma'],
     [money(s.tushum_som / 1000), 'tushum'],
