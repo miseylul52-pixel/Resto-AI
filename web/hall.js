@@ -989,6 +989,24 @@ function visit(photo = false) {
       speechSynthesis.speak(u)
     }
   }
+  // Ofitsiant to'xtaydi, avval salom beradi, gapi tugagach menyu (buyurtma oynasi) chiqadi
+  function arrive() {
+    let done = false
+    const next = () => {
+      if (done || !h.isConnected) return
+      done = true
+      offer()
+    }
+    const empty = !basket.some(Boolean)
+    ui.innerHTML =
+      '<p>' + (empty ? 'Assalomu alaykum! Restoranimizga xush kelibsiz!' : 'Savatingiz tayyor') + '</p>'
+    if (empty && window.ttsGreetThen) ttsGreetThen(next)
+    else {
+      speak(waiterGreeting())
+      setTimeout(next, 3000)
+    }
+    setTimeout(next, 12000) // ovoz ishlamasa ham menyu baribir chiqadi
+  }
   function offer() {
     h.classList.add('talk')
     h.style.backgroundImage = 'url(' + i + '.jpg)'
@@ -1017,9 +1035,6 @@ function visit(photo = false) {
     request.value = n + ' kishiga ' + n * 140 + ' ming, ' + dish[0]
     request.onfocus = () => request.select()
     voice.onclick = () => speak(msg)
-    // ofitsiant kelib, salom beradi: bo'sh savatda tayyor ovoz, aks holda matnni o'qiydi
-    if (window.ttsGreet && !basket.some(Boolean)) ttsGreet(msg)
-    else speak(msg)
     accept.onclick = () => {
       if (!count) basket[0] = n
       exit()
@@ -1193,7 +1208,7 @@ function visit(photo = false) {
       if (t > 8.7 && phase === 2) {
         phase = 3
         yaw = pitch = 0
-        offer()
+        arrive()
       }
     }
     waiter.visible = phase >= 2

@@ -80,3 +80,24 @@ function ttsGreet(fallbackText) {
     ttsSay(fallbackText)
   }
 }
+
+// Salomni o'ynatib, tugagach davom etish (masalan, menyuni ochish)
+function ttsGreetThen(done) {
+  let called = false
+  const finish = () => {
+    if (called) return
+    called = true
+    ttsAudio.onended = ttsAudio.onerror = null
+    done()
+  }
+  try {
+    ttsAudio.pause()
+    window.speechSynthesis?.cancel()
+    ttsAudio.onended = finish
+    ttsAudio.onerror = finish // fayl yo'q bo'lsa — darhol menyu
+    ttsAudio.src = 'salom.mp3'
+    ttsAudio.play().catch(finish) // brauzer ovozga ruxsat bermasa — darhol menyu
+  } catch {
+    finish()
+  }
+}
